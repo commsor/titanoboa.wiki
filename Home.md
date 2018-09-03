@@ -13,6 +13,9 @@ titanoboa approaches these problems in a bit [naughty](http://www.paulgraham.com
 
 # Concepts
 
+### Titanoboa Server
+titanoboa is distributed in a form of a jar file that can be executed using java virtual machine. The so-called "unberjar" contains all its dependencies including a jetty server.
+
 ### Workflow
 Workflow (also called as "workflow definition", "flow" or "job definition") is a definition of a workflow - its individual steps and their execution graph. Each workflow definition has a name and a set of global properties you can define.
 
@@ -66,7 +69,9 @@ A step is a node in a workflow graph - it can have its own properties and it con
 workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision.
 
 ### Job
-Job is an instance of a workflow that is being or has been executed. Job is basically yet another data structure that - apart from its workflow definition - contains mainly its properties, that can be updated/added througout the course of job's steps' execution. Job also contains other metadata in regards to its execution: its state, history, timestamps etc.
+Job is an instance of a workflow that is being or has been executed. Job is basically yet another data structure (graph) that - apart from its workflow definition - contains mainly its properties, that can be updated/added througout the course of job's steps' execution. Job also contains other metadata in regards to its execution: its state, history, timestamps etc.
 
+### Job Channel
+Job channel is basically a message queue in a message broker. It is used to distribute job graph for its processing to job processing threads (workers) and to other nodes in cluster. Job channel can be either entirely in-memory (this is a default set up for titanoboa community edition running on a single node) or can be based on a number of existing messaging protocols (AMPQ / JMS) and message brokers (Rabbit MQ / Active MQ / SQS).
 
 
