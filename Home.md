@@ -90,7 +90,7 @@ Core system is a system that contain workers to process workflow jobs. For titan
 ### Non-core Systems
 Non-core systems do not process jobs and provide some other functionality (job archival, DB connection pooling, authentication etc.):
 
-![titanoboa server with multiple systems](https://github.com/mikub/titanoboa/blob/master/doc/components.png)
+<img src="https://github.com/mikub/titanoboa/blob/master/doc/components.png" width="1300px">
 
 ### Titanoboa Server Configuration
 Configuration of the server - including http(s) protocol, port, workflow repository configuration and system catalogue - is defined in a .clj file and is loaded upon server startup.
