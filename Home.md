@@ -83,7 +83,7 @@ Worker is a thread that processes job steps. It evaluates job's and step's prope
 ### Systems
 Systems are modules that can extend titanoboa server - they can be started and stopped during runtime and they are based on Stuart Sierra's [Component library](https://github.com/stuartsierra/component). If you are not familiar with clojure's ecosystem then systems can be thought of as Spring contexts with Spring beans that you would instantiate or destroy during runtime. Titanoboa's systems can be divided into core systems (that contain workers to process workflow jobs) and other systems that do not process jobs and provide some other functionality (job archival, DB connection pooling, authentication etc.).
 
-### Core System
+### Core Systems
 Core system is a system that contain workers to process workflow jobs. For titanoboa server to actually process a workflow it has to have at least one core system with one worker active - that is its minimal setup:
 
 ![single titanoboa node with one core system]( https://github.com/mikub/titanoboa/blob/master/doc/components-lite.png )
