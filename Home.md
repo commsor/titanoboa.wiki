@@ -85,6 +85,8 @@ Systems are modules that can extend titanoboa server - they can be started and s
 ### Core System
 Core system is a system that contain workers to process workflow jobs. For titanoboa server to actually process a workflow it has to have at least one core system with one worker active - that is its minimal setup:
 
+![single titanoboa node with one core system]( https://github.com/mikub/titanoboa/blob/master/doc/components-lite.png )
+
 ### Titanoboa Server Configuration
 Configuration of the server - including http(s) protocol, port, workflow repository configuration and system catalogue - is defined in a .clj file and is loaded upon server startup.
 
