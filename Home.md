@@ -66,4 +66,7 @@ A step is a node in a workflow graph - it can have its own properties and it con
 workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision.
 
 ### Job
-Job is an instance of a workflow that is being or has been executed.
+Job is an instance of a workflow that is being or has been executed. Job is basically yet another data structure that - apart from its workflow definition - contains mainly its properties, that can be updated/added througout the course of job's steps' execution. Job also contains other metadata in regards to its execution: its state, history, timestamps etc.
+
+
+
