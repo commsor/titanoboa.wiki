@@ -1,6 +1,6 @@
 Titanoboa is fully distributed, highly scalable and fault tolerant workflow orchestration platform. It employs hybrid iPaaS and FaaS concepts and runs on the JVM. You can run it on your laptop, on-premises or in a cloud.
 
-# Philosophy behind Titanoboa
+# Principles & Motivaiton
 
 ## Immutability and Functional Principles
 titanoboba.io started off as an experiment: how would a workflow engine or a batch processing engine (e.g. [Spring Batch](https://spring.io/projects/spring-batch)) look like if it was written following [functional programming ](https://en.wikipedia.org/wiki/Functional_programming) principles with a strong focus on immutability? Since titanoboa processes workflows in immutable way, it can be be fully distributed. Even titanoboa cluster operates in immutable, master-less way, so there is no horizontal scalability limit which means you can add any number of nodes into the cluster.
