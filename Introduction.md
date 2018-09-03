@@ -9,4 +9,61 @@ titanoboba.io started off as an experiment: how would a workflow engine or a bat
 titanoboa is platform-agnostic. It does not expect you to run certain type of database or message provider. It is just a simple jar file and you can run it as such with no external dependencies - which is great for agile development & testing. You can use your own choice of message broker if you want the workflows to be distributed across multiple nodes as well as you can use your preferred database to archive the workflow jobs into.
 
 ## Did we drink the PaaS/FaaS/Serverless/Kubernetes Kool Aid?
-titanoboa approaches these problems in a bit [naughty](http://www.paulgraham.com/founders.html) way: instead of running a bunch of microservice instances for each (pre-compiled) step of a workflow and orchestrating the flow (as AWS [step functions](https://aws.amazon.com/step-functions/) so) a titanoboa server instance can process any workflow step you throw at it - if you wish (and allow it in production, which you may not) - you can even let it compile and execute new workflow/step code you throw at it during runtime. And you can allow this to happen only for workflow code that comes from your trusted (and tested) repository. This way no downtime (and pretty much no deployment) is required to deploy new workflows on running titanoboa nodes! Also, running multiple versions in parallel is trivial.
+titanoboa approaches these problems in a bit [naughty](http://www.paulgraham.com/founders.html) way: instead of running a bunch of microservice instances for each (pre-compiled) step of a workflow and orchestrating the flow (as AWS [step functions](https://aws.amazon.com/step-functions/) do) titanoboa server instance can process any workflow step you throw at it - if you wish (and allow it in production, which you may not) - you can even let it compile (eval) and execute new workflow/step code you throw at it during runtime. And you can allow this to happen only for workflow code that comes from your trusted (and tested) repository. This way no downtime (and pretty much no deployment) is required to deploy new workflows on running titanoboa nodes! Also, running multiple versions in parallel is trivial.
+
+# Concepts
+
+### Workflow
+Workflow (also called as "workflow definition", "flow" or "job definition") is a definition of a workflow - its individual steps and their execution graph. Each workflow definition has a name and a set of global properties you can define.
+
+Titanoboa workflows can be defined using json or [edn](https://github.com/edn-format/edn) data format. EDN is currently the preferred format used internally as it offers more sophisticated data-structures as well as better extensibility.
+
+A simple workflow definition may look as follows. It consists of two steps - first step makes a GET call to a specified URL, store the results in job's properties; the second job will load some data from a database:
+```clojure
+{:name "sample-workflow",
+ :revision 14,
+ :properties {},
+ :first-step "http-client",
+ :steps [{:id "http-client",
+          :type :http-client,
+          :supertype :tasklet,
+          :next [["*" "load-data"]],
+          :workload-fn #titanoboa.exp/Expression{:value "titanoboa.tasklet.httpclient/request",
+                                                 :type "clojure"},
+          :properties {:request-method :get,
+                       :as :json,
+                       :response-property-name :rest-response,
+                       :url "https://jsonplaceholder.typicode.com/posts/1"}}
+         {:id "load-data",
+          :type :jdbc,
+          :supertype :tasklet,
+          :workload-fn #titanoboa.exp/Expression{:value "titanoboa.tasklet.jdbc/query",
+                                                 :type "clojure"},
+          :next [],
+          :properties {:response-property-name :db-data,
+                       :data-source-ks [:test-db :system :pool],
+                       :query "select ordernumber, TotalAmount from orders"}}]}
+
+```
+
+### Workflow Step
+A step is a node in a workflow graph - it can have its own properties and it consists of a workload function that is to be executed when the step is run.The workload is either defined as a library function that is supposed to be executed (e.g. as a package/method name that is on the classpath or in a library in specified maven repository/artifact) or as an anonymous function code (either in **clojure** or **java** at the moment; _other languages are coming_).
+
+```clojure
+{:name "hello-world"
+ :revision 5
+ :properties {:name "World"}
+ :steps [{:id "clojure-hello-world"
+          :type :custom
+          :supertype :tasklet
+          :next []
+          :workload-fn #titanoboa.exp/Expression{:value "(fn [p]   {\"greeting\" (str \"Hello \"  (:name p) \"!\")})"
+                                                 :type "clojure"}
+          :properties {}}]}
+```
+
+### Workflow Repository
+workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision.
+
+### Job
+Job is an instance of a workflow that is being or has been executed.
