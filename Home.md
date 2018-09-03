@@ -71,7 +71,21 @@ workflow definitions can be stored in a repository. Since titanoboa follows immu
 ### Job
 Job is an instance of a workflow that is being or has been executed. Job is basically yet another data structure (graph) that - apart from its workflow definition - contains mainly its properties, that can be updated/added througout the course of job's steps' execution. Job also contains other metadata in regards to its execution: its state, history, timestamps etc.
 
+### Job & Step Properties
+
 ### Job Channel
 Job channel is basically a message queue in a message broker. It is used to distribute job graph for its processing to job processing threads (workers) and to other nodes in cluster. Job channel can be either entirely in-memory (this is a default set up for titanoboa community edition running on a single node) or can be based on a number of existing messaging protocols (AMPQ / JMS) and message brokers (Rabbit MQ / Active MQ / SQS).
+
+### Worker
+Worker is a thread that processes job steps. It evaluates job's and step's properties and that invokes step's workload function with the properties as a parameter.
+
+### Systems
+Systems are modules that can extend titanoboa server - they can be started and stopped during runtime and they are based on Stuart Sierra's [Component library](https://github.com/stuartsierra/component). If you are not familiar with clojure's ecosystem then systems can be thought of as Spring contexts with Spring beans that you would instantiate or destroy during runtime. Titanoboa's systems can be divided into core systems (that contain workers to process workflow jobs) and other systems that do not process jobs and provide some other functionality (job archival, DB connection pooling, authentication etc.).
+
+### Core System
+Core system is a system that contain workers to process workflow jobs. For titanoboa server to actually process a workflow it has to have at least one core system with one worker active - that is its minimal setup:
+
+### Titanoboa Server Configuration
+Configuration of the server - including http(s) protocol, port, workflow repository configuration and system catalogue - is defined in a .clj file and is loaded upon server startup.
 
 
