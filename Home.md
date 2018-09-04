@@ -50,7 +50,7 @@ A simple workflow definition may look as follows. It consists of two steps - fir
 ```
 
 ### Workflow Step
-A step is a node in a workflow graph - it can have its own properties and it consists of a workload function that is to be executed when the step is run. The workload is either defined as a library function that is supposed to be executed (e.g. as a package/method name that is on the classpath or in a library in specified maven repository/artifact) or as an anonymous function code (either in **clojure** or **java** at the moment; _other languages are coming_).
+A step is a node in a workflow graph - it can have its own properties and it consists of a workload function that is to be executed when the step is run. The workload is either defined as a library function that is supposed to be executed (e.g. as a package/method name that is on the classpath or in a library in specified maven repository/artifact) or as an anonymous function code (either in **clojure** or **java** at the moment; _other languages are coming_). The workflow function is executed either for its side effects (e.g. sending an email) or for the value(s) it is supposed to return (e.g. load customer data from CRM system).
 
 ```clojure
 {:name "hello-world"
