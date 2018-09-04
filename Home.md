@@ -66,7 +66,7 @@ A step is a node in a workflow graph - it can have its own properties and it con
 ```
 
 ### Workflow Repository
-workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision.
+workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision. By default, titanoboa is using a simple implementation of workflow repository that is based on file system - in clustered environment, the repository is supposed to be placed on shared file system.
 
 ### Job
 Job is an instance of a workflow that is being (or has been) executed. Job is basically yet another data structure (graph) that - apart from its workflow definition - contains mainly its properties, that are evaluated throughout the course of job's steps' execution. Job also contains other metadata in regards to its execution: its state, history, timestamps etc.
@@ -96,4 +96,6 @@ Non-core systems do not process jobs and provide some other functionality (job a
 ### Titanoboa Server Configuration
 Configuration of the server - including http(s) protocol, port, workflow repository configuration and system catalogue - is defined in a .clj file and is loaded upon server startup.
 
-
+### Titanoboa Cluster
+In clustered environment, titanoboa nodes use a message broker to communicate. Instead of re-inventing the wheel, titanoboa simply relies on broker's ability to deliver the message - so different types of brokers and their different settings may be best fit for different use cases: use non-persisted in-memory queues for best performance. Or use persisted queues on a highly available broker to ensure failover and high availability. In similar way, if you use a broker with unlimited scalability that spans across multiple availability zones (such as AWS SQS) your **titanoboa cluster can then have unlimited scalability and can span multiple availability zones**.
+![cluster](https://github.com/mikub/titanoboa/blob/master/doc/cluster.png)
