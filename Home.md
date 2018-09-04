@@ -98,4 +98,5 @@ Configuration of the server - including http(s) protocol, port, workflow reposit
 
 ### Titanoboa Cluster
 In clustered environment, titanoboa nodes use a message broker to communicate. Instead of re-inventing the wheel, titanoboa simply relies on broker's ability to deliver the message - so different types of brokers and their different settings may be best fit for different use cases: use non-persisted in-memory queues for best performance. Or use persisted queues on a highly available broker to ensure failover and high availability. In similar way, if you use a broker with unlimited scalability that spans across multiple availability zones (such as AWS SQS) your **titanoboa cluster can then have unlimited scalability and can span multiple availability zones**.
+
 ![cluster](https://github.com/mikub/titanoboa/blob/master/doc/cluster.png)
