@@ -14,7 +14,7 @@ titanoboa approaches these problems in a bit [naughty](http://www.paulgraham.com
 # Concepts
 
 ### Titanoboa Server
-titanoboa is distributed in a form of a jar file that can be executed using java virtual machine. The so-called "unberjar" contains all its dependencies including a jetty server.
+titanoboa comes in a form of a jar file that can be executed using java virtual machine. This so-called "unberjar" contains all its dependencies including a jetty server.
 
 ### Workflow
 Workflow (also called as "workflow definition", "flow" or "job definition") is a definition of a workflow - its individual steps and their execution graph. Each workflow definition has a name and a set of global properties you can define.
