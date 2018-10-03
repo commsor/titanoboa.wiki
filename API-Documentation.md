@@ -2,7 +2,7 @@
 
 ## Job Definitions Repository
 
-### Get all head revisions of all job definition
+### Get all head revisions
 
 Request method | Content type | Syntax
 -------------- | ------------ | -------
