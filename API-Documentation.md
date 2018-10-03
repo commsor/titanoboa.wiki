@@ -60,3 +60,20 @@ Returns a map of the latest revision number of each job definition that exists i
 ```clojure
 {"test" 2}
 ```
+
+### List all revisions
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+GET | application/transit+json <br> application/transit+msgpack | repo/jobdefinitions/revisions
+
+#### Response
+Returns a map of job definitions. For each job definition name as key, the map contains their respective list of revisions which in turn consists of a vector of revision number, its timestamp, author and revision notes.
+
+#### Example Response - Decoded Transit
+
+```clojure
+{"test" ([2 #inst"2018-10-03T10:28:27.000-00:00" "miro" "dolor sit amet, consectetur adipiscing elit"]
+         [1 #inst"2018-10-03T10:28:26.000-00:00" "anonymous" "lorem ipsum"])}
+```
