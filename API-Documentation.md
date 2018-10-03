@@ -1,6 +1,6 @@
 # Rest API Documentation
 
-## Job Definitions Repository
+## Repository API
 
 ### Get all head revisions
 
@@ -76,4 +76,88 @@ Returns a map of job definitions. For each job definition name as key, the map c
 ```clojure
 {"test" ([2 #inst"2018-10-03T10:28:27.000-00:00" "miro" "dolor sit amet, consectetur adipiscing elit"]
          [1 #inst"2018-10-03T10:28:26.000-00:00" "anonymous" "lorem ipsum"])}
+```
+
+### Get a job definition
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+GET | application/transit+json <br> application/transit+msgpack | /repo/jobdefinitions/{job definition's name}
+
+#### Response
+Returns a head revision of given job definitions.
+
+#### Example Response - Decoded Transit
+
+```clojure
+{:first-step "step1",
+        :name "test",
+        :type nil,
+        :properties {:name "World"},
+        :steps [{:id "step1",
+                 :type :custom,
+                 :supertype :tasklet,
+                 :next [[false "step2"] [true "step3"]],
+                 :workload-fn #titanoboa.exp.Expression{:value "(fn [p] 
+                                                                {:message (str \"Hello \" (:name p)) :return-code (nil? (:name p))})",
+                                                        :type nil},
+                 :properties {}}
+                {:id "step2",
+                 :type :custom,
+                 :supertype :tasklet,
+                 :workload-fn #titanoboa.exp.Expression{:value "(fn [p]\n{:message (str (:message p) \"!\")})",
+                                                        :type nil},
+                 :next [],
+                 :properties {}}
+                {:id "step3",
+                 :type :custom,
+                 :supertype :tasklet,
+                 :workload-fn #titanoboa.exp.Expression{:value "(fn [p]\n{:message (str (:message p) \"nobody!\")})",
+                                                        :type nil},
+                 :next [],
+                 :properties {}}],
+        :revision 2}
+```
+
+### Get specific revision of a job definition
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+GET | application/transit+json <br> application/transit+msgpack | /repo/jobdefinitions/{job definition's name}/{revision}
+
+#### Response
+Returns the specified revision of given job definitions.
+
+#### Example Response - Decoded Transit
+
+```clojure
+{:first-step "step1",
+        :name "test",
+        :type nil,
+        :properties {:name "World"},
+        :steps [{:id "step1",
+                 :type :custom,
+                 :supertype :tasklet,
+                 :next [[false "step2"] [true "step3"]],
+                 :workload-fn #titanoboa.exp.Expression{:value "(fn [p] 
+                                                                {:message (str \"Hello \" (:name p)) :return-code (nil? (:name p))})",
+                                                        :type nil},
+                 :properties {}}
+                {:id "step2",
+                 :type :custom,
+                 :supertype :tasklet,
+                 :workload-fn #titanoboa.exp.Expression{:value "(fn [p]\n{:message (str (:message p) \"!\")})",
+                                                        :type nil},
+                 :next [],
+                 :properties {}}
+                {:id "step3",
+                 :type :custom,
+                 :supertype :tasklet,
+                 :workload-fn #titanoboa.exp.Expression{:value "(fn [p]\n{:message (str (:message p) \"nobody!\")})",
+                                                        :type nil},
+                 :next [],
+                 :properties {}}],
+        :revision 1}
 ```
