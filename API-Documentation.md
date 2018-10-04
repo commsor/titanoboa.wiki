@@ -161,3 +161,27 @@ Returns the specified revision of given job definitions.
                  :properties {}}],
         :revision 1}
 ```
+
+
+### Create/update job definition
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+POST | application/transit+json <br> application/transit+msgpack | /repo/jobdefinitions/{job definition's name}
+
+
+#### Request Attributes
+Request Attribute | Type | Use
+-------------- | ------------ | -------
+:definition | map | job definition map
+:notes | String | revision notes
+
+#### Response
+Returns number of new revision that was created.
+
+#### Example Response - Decoded Transit
+
+```clojure
+3
+```
