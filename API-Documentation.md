@@ -1,8 +1,18 @@
 # Rest API Documentation
 
+**Repository API**
+[Get all job definitions] (#get-all-job-definitions)
+[List head revisions' numbers] (#list-head-revisions-numbers)
+[List all revisions] (#list-all-revisions)
+[Get a job definition] (#get-a-job-definition)
+[Get specific revision of a job definition] (#get-specific-revision-of-a-job-definition)
+[Create/update job definition] (#createupdate-job-definition)
+
+
 ## Repository API
 
-### Get all head revisions
+### Get all job definitions
+Get latest revision of all job definitions in the repository.
 
 #### Request
 Request method | Content type | Syntax
@@ -164,6 +174,7 @@ Returns the specified revision of given job definitions.
 
 
 ### Create/update job definition
+Adds a new revision of a job definition. If the job definition does not exists yet, it will be created.
 
 #### Request
 Request method | Content type | Syntax
