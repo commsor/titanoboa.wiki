@@ -1,6 +1,6 @@
 # Rest API Documentation
 
-**Repository API**|
+**[Repository API](#repository-api)**|
 -------------- |
 [Get all job definitions](#get-all-job-definitions)|
 [List head revisions' numbers](#list-head-revisions-numbers)|
