@@ -1,12 +1,13 @@
 # Rest API Documentation
 
-**Repository API**
-[Get all job definitions] (#get-all-job-definitions)
-[List head revisions' numbers] (#list-head-revisions-numbers)
-[List all revisions] (#list-all-revisions)
-[Get a job definition] (#get-a-job-definition)
-[Get specific revision of a job definition] (#get-specific-revision-of-a-job-definition)
-[Create/update job definition] (#createupdate-job-definition)
+**Repository API**|
+-------------- |
+[Get all job definitions](#get-all-job-definitions)|
+[List head revisions' numbers](#list-head-revisions-numbers)|
+[List all revisions](#list-all-revisions)|
+[Get a job definition](#get-a-job-definition)|
+[Get specific revision of a job definition](#get-specific-revision-of-a-job-definition)|
+[Create/update job definition](#createupdate-job-definition)|
 
 
 ## Repository API
