@@ -29,34 +29,7 @@ Success Return Code|
 #### Example Response - Decoded Transit
 
 ```clojure
-{"test" {:first-step "step1",
-                :name "test",
-                :type nil,
-                :properties {:name "World"},
-                :steps [{:id "step1",
-                         :type :custom,
-                         :supertype :tasklet,
-                         :next [[false "step2"] [true "step3"]],
-                         :workload-fn #titanoboa.exp.Expression{:value "(fn [p] 
-                                                                        {:message (str \"Hello \" (:name p)) :return-code (nil? (:name p))})",
-                                                                :type nil},
-                         :properties {}}
-                        {:id "step2",
-                         :type :custom,
-                         :supertype :tasklet,
-                         :workload-fn #titanoboa.exp.Expression{:value "(fn [p]\n{:message (str (:message p) \"!\")})",
-                                                                :type nil},
-                         :next [],
-                         :properties {}}
-                        {:id "step3",
-                         :type :custom,
-                         :supertype :tasklet,
-                         :workload-fn #titanoboa.exp.Expression{:value "(fn [p]
-                                                                        {:message (str (:message p) \"nobody!\")})",
-                                                                :type nil},
-                         :next [],
-                         :properties {}}],
-                :revision 2}}
+{:jobid "517823b5-ecee-4326-ad5e-f8e03d6214c5"}
 ```
 
 
