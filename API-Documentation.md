@@ -19,6 +19,17 @@ Request method | Content type | Syntax
 -------------- | ------------ | -------
 POST | application/transit+json <br> application/transit+msgpack | /systems/{system id}/jobs
 
+#### Request Attributes
+Request Attribute | Type | Use
+-------------- | ------------ | -------
+:jobdef-name | String | job definition name
+:revision | String | job definition revision
+:jobdef | map | Alternatively, an anonymous job definition can be provided instead of job definition name
+:properties | map | Overwrite values of job properties
+:files | map | Files to be stored into job folder before the job is started. The format of the attribute is {"file name" #bytes}
+:sync | Boolean | Should block till the job is finished? Defaults to false.
+
+
 #### Response
 Returns job id of the newly created job.
 
