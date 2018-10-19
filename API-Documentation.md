@@ -4,7 +4,6 @@
 -------------- |
 [Start Job](#start-job)|
 
-
 **[Repository API](#repository-api)**|
 -------------- |
 [Get all job definitions](#get-all-job-definitions)|
