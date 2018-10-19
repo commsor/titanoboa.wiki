@@ -22,7 +22,7 @@ Can be also run in synchronous mode using `:sync` request attribute.
 #### Request
 Request method | Content type | Syntax
 -------------- | ------------ | -------
-POST | application/transit+json <br> application/transit+msgpack | /systems/{system id}/jobs
+POST |  application/json <br> application/transit+json <br> application/transit+msgpack | /systems/{system id}/jobs
 
 #### Request Attributes
 Request Attribute | Type | Use
@@ -134,6 +134,134 @@ Success Return Code|
                :properties {}}}
 ```
 
+#### Example Response for Synchronous Execution - JSON
+
+```javascript
+{
+    "properties": {
+        "name": "Miroslavek",
+        "message": "Hello Miroslavek!"
+    },
+    "step-start": "2018-10-19T12:18:34Z",
+    "step-retries": {},
+    "tracking-id": null,
+    "jobdef": {
+        "first-step": "step1",
+        "name": "test",
+        "type": null,
+        "properties": {
+            "name": "World"
+        },
+        "steps": [
+            {
+                "id": "step1",
+                "type": "custom",
+                "supertype": "tasklet",
+                "next": [
+                    [
+                        false,
+                        "step2"
+                    ],
+                    [
+                        true,
+                        "step3"
+                    ]
+                ],
+                "workload-fn": {
+                    "value": "(fn [p] \n  {:message (str \"Hello \" (:name p)) :return-code (nil? (:name p))})",
+                    "type": null
+                },
+                "properties": {}
+            },
+            {
+                "id": "step2",
+                "type": "custom",
+                "supertype": "tasklet",
+                "workload-fn": {
+                    "value": "(fn [p]\n  {:message (str (:message p) \"!\")})",
+                    "type": null
+                },
+                "next": [],
+                "properties": {}
+            },
+            {
+                "id": "step3",
+                "type": "custom",
+                "supertype": "tasklet",
+                "workload-fn": {
+                    "value": "(fn [p]\n  {:message (str (:message p) \"nobody!\")})",
+                    "type": null
+                },
+                "next": [],
+                "properties": {}
+            }
+        ],
+        "revision": 2
+    },
+    "commands-ch": null,
+    "step-state": "completed",
+    "jobdir": "/home/miro/Dropbox/titanoboa/dev-resources/job-folders/4b645958-d48a-4feb-813a-8a323064d93e",
+    "start": "2018-10-19T12:18:34Z",
+    "history": [
+        {
+            "step-state": "completed",
+            "start": "2018-10-19T12:18:34Z",
+            "duration": 2,
+            "result": false,
+            "node-id": "127.0.1.1:3000",
+            "id": "step1",
+            "next-step": "step2",
+            "exception": null,
+            "end": "2018-10-19T12:18:34Z",
+            "retry-count": null,
+            "thread-stack": null,
+            "message": "Step [step1] finshed with result [false] of type class java.lang.Boolean\n"
+        },
+        {
+            "id": "step2",
+            "step-state": "running",
+            "start": "2018-10-19T12:18:34Z",
+            "node-id": "127.0.1.1:3000",
+            "retry-count": 0
+        },
+        {
+            "step-state": "completed",
+            "start": "2018-10-19T12:18:34Z",
+            "duration": 2,
+            "result": null,
+            "node-id": "127.0.1.1:3000",
+            "id": "step2",
+            "next-step": null,
+            "exception": null,
+            "end": "2018-10-19T12:18:34Z",
+            "retry-count": null,
+            "thread-stack": null,
+            "message": "Step [step2] finshed with result [] of type \n"
+        }
+    ],
+    "duration": 5,
+    "state": "finished",
+    "map-steps": null,
+    "aggregator-notif-ch": null,
+    "jobid": "4b645958-d48a-4feb-813a-8a323064d93e",
+    "callback-ch": "clojure.core.async.impl.channels.ManyToManyChannel@57b84b6e",
+    "create-folder?": true,
+    "node-id": "127.0.1.1:3000",
+    "next-step": null,
+    "end": "2018-10-19T12:18:34Z",
+    "step": {
+        "id": "step2",
+        "type": "custom",
+        "supertype": "tasklet",
+        "workload-fn": {
+            "value": "(fn [p]\n  {:message (str (:message p) \"!\")})",
+            "type": null
+        },
+        "next": [],
+        "properties": {}
+    }
+}
+```
 ## Repository API
 
 ### Get all job definitions
