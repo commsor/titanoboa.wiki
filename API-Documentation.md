@@ -34,6 +34,10 @@ Request Attribute | Type | Use
 :files | map | Files to be stored into job folder before the job is started. The format of the attribute is {"file name" #bytes}
 :sync | Boolean | Should block till the job is finished? Defaults to false.
 
+#### Example Request Body (JSON)
+```javascript
+{"jobdef-name":"test","sync":true,"properties":{"name":"World"}}
+```
 
 #### Response
 Returns job id of the newly created job.
@@ -140,7 +144,7 @@ Success Return Code|
 {
     "properties": {
         "name": "Miroslavek",
-        "message": "Hello Miroslavek!"
+        "message": "Hello World!"
     },
     "step-start": "2018-10-19T12:18:34Z",
     "step-retries": {},
