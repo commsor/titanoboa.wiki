@@ -1,5 +1,10 @@
 # Rest API Documentation
 
+**[Job API](#job-api)**|
+-------------- |
+[Start Job](#start-job)|
+
+
 **[Repository API](#repository-api)**|
 -------------- |
 [Get all job definitions](#get-all-job-definitions)|
@@ -12,7 +17,8 @@
 ## Job API
 
 ### Start Job
-Starts a new job in an asynchronous mode and immediately returns job id.
+Starts a new job in an asynchronous mode and immediately returns job id. 
+Can be also run in synchronous mode using `:sync` request attribute.
 
 #### Request
 Request method | Content type | Syntax
@@ -43,6 +49,91 @@ Success Return Code|
 {:jobid "517823b5-ecee-4326-ad5e-f8e03d6214c5"}
 ```
 
+#### Example Response for Synchronous Execution - Decoded Transit
+
+```clojure
+{:properties {:name "World", :message "Hello World!"},
+        :step-start #inst"2018-10-19T07:16:59.562-00:00",
+        :step-retries {},
+        :tracking-id nil,
+        :jobdef {:first-step "step1",
+                 :name "test",
+                 :type nil,
+                 :properties {:name "World"},
+                 :steps [{:id "step1",
+                          :type :custom,
+                          :supertype :tasklet,
+                          :next [[false "step2"] [true "step3"]],
+                          :workload-fn #titanoboa.exp.Expression{:value "(fn [p] 
+                                                                         {:message (str \"Hello \" (:name p)) :return-code (nil? (:name p))})",
+                                                                 :type nil},
+                          :properties {}}
+                         {:id "step2",
+                          :type :custom,
+                          :supertype :tasklet,
+                          :workload-fn #titanoboa.exp.Expression{:value "(fn [p]\n{:message (str (:message p) \"!\")})",
+                                                                 :type nil},
+                          :next [],
+                          :properties {}}
+                         {:id "step3",
+                          :type :custom,
+                          :supertype :tasklet,
+                          :workload-fn #titanoboa.exp.Expression{:value "(fn [p]
+                                                                         {:message (str (:message p) \"nobody!\")})",
+                                                                 :type nil},
+                          :next [],
+                          :properties {}}],
+                 :revision 2},
+        :commands-ch nil,
+        :step-state :completed,
+        :jobdir "/home/miro/Dropbox/titanoboa/dev-resources/job-folders/91230d16-4d51-4f78-b3bc-c6486fd6b8fb",
+        :start #inst"2018-10-19T07:16:59.553-00:00",
+        :history [{:step-state :completed,
+                   :start #inst"2018-10-19T07:16:59.554-00:00",
+                   :duration 2,
+                   :result false,
+                   :node-id "127.0.1.1:3000",
+                   :id "step1",
+                   :next-step "step2",
+                   :exception nil,
+                   :end #inst"2018-10-19T07:16:59.556-00:00",
+                   :retry-count nil,
+                   :thread-stack nil,
+                   :message "Step [step1] finshed with result [false] of type class java.lang.Boolean\n"}
+                  {:id "step2",
+                   :step-state :running,
+                   :start #inst"2018-10-19T07:16:59.562-00:00",
+                   :node-id "127.0.1.1:3000",
+                   :retry-count 0}
+                  {:step-state :completed,
+                   :start #inst"2018-10-19T07:16:59.562-00:00",
+                   :duration 2,
+                   :result nil,
+                   :node-id "127.0.1.1:3000",
+                   :id "step2",
+                   :next-step nil,
+                   :exception nil,
+                   :end #inst"2018-10-19T07:16:59.564-00:00",
+                   :retry-count nil,
+                   :thread-stack nil,
+                   :message "Step [step2] finshed with result [] of type \n"}],
+        :duration 11,
+        :state :finished,
+        :map-steps nil,
+        :aggregator-notif-ch nil,
+        :jobid "91230d16-4d51-4f78-b3bc-c6486fd6b8fb",
+        :callback-ch "clojure.core.async.impl.channels.ManyToManyChannel@358ec3bb",
+        :create-folder? true,
+        :node-id "127.0.1.1:3000",
+        :next-step nil,
+        :end #inst"2018-10-19T07:16:59.564-00:00",
+        :step {:id "step2",
+               :type :custom,
+               :supertype :tasklet,
+               :workload-fn #titanoboa.exp.Expression{:value "(fn [p]\n{:message (str (:message p) \"!\")})", :type nil},
+               :next [],
+               :properties {}}}
+```
 
 ## Repository API
 
