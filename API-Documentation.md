@@ -143,8 +143,8 @@ Success Return Code|
 ```javascript
 {
     "properties": {
-        "name": "Miroslavek",
-        "message": "Hello World!"
+        "name": "Miro",
+        "message": "Hello Miro!"
     },
     "step-start": "2018-10-19T12:18:34Z",
     "step-retries": {},
