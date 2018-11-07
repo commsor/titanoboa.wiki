@@ -5,7 +5,7 @@ Then start the server and open titanoboa GUI in a browser.
 
 In this example, we will create a simple **workflow that will generate a pdf report and upload it to an AWS S3 bucket**.
 
-1. Create a new workflow definition called "generate-report"
+1. **Create a new workflow** definition called "generate-report"
 In text field in the bottom left corner type in the name of new workflow and click "Add"
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report1.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report1.png)
@@ -18,7 +18,7 @@ The step's properties will open in the right-hand panel:
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report3a.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report3a.png )
 
-2. Change type of the first step to "pdf-generation"
+2. **Create a workflow step that will generate a pdf**: Change type of the first step to "pdf-generation"
 Click on the drop-down box and select the appropriate step type.
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report4.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report4.png )
@@ -48,4 +48,19 @@ You can view and change them using the properties editor in the  step properties
 Alternatively you can just view the underlying EDN data in the EDN panel and edit it there directly:
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report9.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report9.png )
+
+3. Running workflow stub
+You can now try to run this one-step-workflow by clicking the "run" button. A dialog window opens in which you can further add/change job properties (currently there are none) and pick a [core system](https://github.com/mikub/titanoboa/wiki#systems) that will run the job.
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report12-run.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report12-run.png )
+
+Once you start it, the new job's id will pop up:
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report12-jobid.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report12-jobid.png )
+
+You can then switch into the jobs tab (on the top navigation bar) and see that the job was executed:
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report14-jobs-graph.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report14-jobs-graph.png )
+
+There's not much to see yet - apart from the fact that the job ran successfully. But if you'd go into the job folder (likely located in your titanoboa's folder), you would see a new pdf file being generated in the given job's folder.
 
