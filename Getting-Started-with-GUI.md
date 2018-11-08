@@ -5,12 +5,14 @@ Then start the server and open titanoboa GUI in a browser.
 
 In this example, we will create a simple **workflow that will generate a pdf report and upload it to an AWS S3 bucket**.
 
+![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report19-jobs.png )
+
 1. **Create a new workflow** definition called "generate-report"
 In text field in the bottom left corner type in the name of new workflow and click "Add"
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report1.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report1.png)
 
-A sample new workflow definition (aka job definition) is created and opens. Update the workflow's description if you wish and select the only step "step":
+A sample new workflow definition (aka job definition) is created and opens. Update the workflow's description if you wish. Then make sure you are in "edit properties" mode (highlighted in red) and select the only step "step":
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report2.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report2.png )
 
@@ -70,7 +72,24 @@ Click on the "Add" button and enter a name for the new job: e.g. "upload-to-s3".
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report15-add-2nd-step.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report15-add-2nd-step.png )
 
-Then switch to the step connecting mode (highlighted) and connect the first step with the second:
+Then switch to the _step connecting mode_ (highlighted) and connect the first step with the second:
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report15-connect-2nd-step.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report15-connect-2nd-step.png )
+
+Switch back to _properties editing mode_ and click on the new step, then change its type to "aws-s3-upload" and choose to merge everything pre-defined:
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report16-merge-type.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report16-merge-type.png )
+
+Update properties to match your S3 properties and credentials. Also the file name should match the name of pdf file we are generating (example.pdf).
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report17-change-details.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report17-change-details.png )
+
+
+You can then run the job again and check its status in _jobs_ tab:
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report19-jobs.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report19-jobs.png )
+
+The pdf report should be now in your S3 bucket:
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report20-report.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report20-report.png )
 
