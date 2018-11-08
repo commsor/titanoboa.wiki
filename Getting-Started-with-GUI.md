@@ -1,4 +1,4 @@
-If you have not already, install (or build) titanoboa server with GUI.
+If you have not already, [install](https://github.com/mikub/titanoboa#running-server-with-gui) (or [build](https://github.com/mikub/titanoboa#building-from-the-repository)) titanoboa server with GUI.
 Then start the server and open titanoboa GUI in a browser.
 
 # Creating a sample workflow
@@ -49,7 +49,7 @@ Alternatively you can just view the underlying EDN data in the EDN panel and edi
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report9.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report9.png )
 
-3. Running workflow stub
+3. Running the workflow stub - testing the first step
 You can now try to run this one-step-workflow by clicking the "run" button. A dialog window opens in which you can further add/change job properties (currently there are none) and pick a [core system](https://github.com/mikub/titanoboa/wiki#systems) that will run the job.
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report12-run.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report12-run.png )
@@ -63,4 +63,14 @@ You can then switch into the jobs tab (on the top navigation bar) and see that t
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report14-jobs-graph.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report14-jobs-graph.png )
 
 There's not much to see yet - apart from the fact that the job ran successfully. But if you'd go into the job folder (likely located in your titanoboa's folder), you would see a new pdf file being generated in the given job's folder.
+
+4. Adding S3 upload
+
+Click on the "Add" button and enter a name for the new job: e.g. "upload-to-s3".
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report15-add-2nd-step.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report15-add-2nd-step.png )
+
+Then switch to the step connecting mode (highlighted) and connect the first step with the second:
+
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report15-connect-2nd-step.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report15-connect-2nd-step.png )
 
