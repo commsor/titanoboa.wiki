@@ -77,7 +77,7 @@ Then switch to the _step connecting mode_ (highlighted) and connect the first st
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report15-connect-2nd-step.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report15-connect-2nd-step.png )
 
-You can also see how the connecting works [here](http://www.titanoboa.io/drag-n-drop_450.mp4).
+You can also see how the connecting works [here](https://www.titanoboa.io/drag-n-drop_450.mp4).
 
 Switch back to _properties editing mode_ and click on the new step, then change its type to "aws-s3-upload" and choose to merge everything pre-defined:
 
