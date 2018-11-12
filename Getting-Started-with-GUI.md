@@ -5,6 +5,16 @@ In this example, we will create a simple **workflow that will generate a pdf rep
 If you have not already, [install](https://github.com/mikub/titanoboa#running-server-with-gui) (or [build](https://github.com/mikub/titanoboa#building-from-the-repository)) titanoboa server with GUI.
 Then start the server and open titanoboa GUI in a browser.
 
+## Dependencies
+For pdf generation we will use [clj-pdf](https://github.com/clj-pdf/clj-pdf) library and for s3 upload we will use [amazonica](https://github.com/mcohen01/amazonica).
+In particular we will use following maven dependencies:
+```
+[amazonica "0.3.117"]
+[com.amazonaws/aws-java-sdk-s3 "1.11.237"]
+[clj-pdf "2.2.33"]
+```
+Normally you could add these dependencies in titanoboa's "system" tab, but if you downloaded titanoboa jar from the location listed above these dependencies (and few more) have already been added for you:
+
 # Creating a sample workflow
 
 1. **Create a new workflow** definition called "generate-report"
