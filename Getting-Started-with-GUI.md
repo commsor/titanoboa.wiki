@@ -15,6 +15,8 @@ In particular we will use following maven dependencies:
 ```
 Normally you could add these dependencies in titanoboa's "system" tab, but if you downloaded titanoboa jar from the location listed above these dependencies (and few more) have already been added for you:
 
+[![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report0.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report0.png )
+
 # Creating a sample workflow
 
 1. **Create a new workflow** definition called "generate-report"
