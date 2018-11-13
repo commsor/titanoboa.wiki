@@ -94,6 +94,8 @@ There can be couple of different step types (denoted by `:supertype` key in step
 * **map** - based on sequence returned by this step's function, many separate atomic jobs are created
 * **reduce** - performs reduce function over results returned by jobs triggered by a map step
 
+Apart from `:supertype` there is also `:type` attribute for each step. Currently is is just being used by titanoboa GUI for step visualization (to pick a corresponding icon) and also you can use it there to pick  from ready-made step templates - but during job processing it is mostly ignored.
+
 ### Workflow Repository
 workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision. By default, titanoboa is using a simple implementation of workflow repository that is based on file system - in clustered environment, the repository is supposed to be placed on shared file system.
 
