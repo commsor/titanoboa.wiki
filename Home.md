@@ -87,6 +87,13 @@ A step is a node in a workflow graph - it can have its own properties and it con
           :properties {}}]}
 ```
 
+#### Step Types & Supertypes
+There can be couple of different step types (denoted by `:supertype` key in step definition):
+* **tasklet** - basic workflow step executed just for its side effects or return value
+* **join** - same as tasklet, but also serves as rendezvous point for branches of the workflow that were being executed in parallel
+* **map** - based on sequence returned by this step's function, many separate atomic jobs are created
+* **reduce** - performs reduce function over results returned by jobs triggered by a map step
+
 ### Workflow Repository
 workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision. By default, titanoboa is using a simple implementation of workflow repository that is based on file system - in clustered environment, the repository is supposed to be placed on shared file system.
 
