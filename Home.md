@@ -1,15 +1,11 @@
 Titanoboa is fully distributed, highly scalable and fault tolerant workflow orchestration platform. It employs hybrid iPaaS concepts and runs on the JVM. You can run it on your laptop, on-premises or in a cloud.
 
-[Principles](#Principles)
-
+[**Principles**](#Principles)<br>
 [Immutability and Functional Design](#Immutability-and-Functional-Design) <br>
 [Modularity](#Modularity) <br>
 [Did we drink the FaaS/Serverless Kool Aid?](#did-we-drink-the-faasserverless-kool-aid) <br>
 
-***
-
-[Concepts](#Concepts)
-
+[**Concepts**](#Concepts)<br>
 [Titanoboa Server](#titanoboa-server)<br>
 [Workflow](@Workflow)<br>
 [Workflow Step](#Workflow-Step)<br>
