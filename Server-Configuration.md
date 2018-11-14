@@ -2,7 +2,7 @@ There are two main system properties that titanoboa server checks during its sta
 
 **Property**| **Description**
 -------------- | ------------
-boa.server.dependencies.path | clj file containing a map with external dependencies that need to be loaded - it may contain maven repositories, coordinates and items that need to be required or imported; the dependencies are loaded before the server configuration is which allows for great extensibility, e.g. if proper dependencies are added to external dependencies file then in the server configuration a user may define additional systems for 3rd party RDBS or MQ pooling etc...
+boa.server.dependencies.path | clj file containing a map with external dependencies that need to be loaded - it may contain maven repositories, coordinates and items that need to be required or imported; the dependencies are loaded before the server configuration is which allows for great extensibility, e.g. if proper dependencies are added to external dependencies file then in the server configuration a user may define additional systems for 3rd party RDBS or MQ connection pooling etc...
 boa.server.config.path | server configuration clj file - this clj file will be evaluated in `titanoboa.server` namespace and allows for very flexible server configuration since additional code may be executed. Primarily this clj file may alter var `titanoboa.server/server-config`
 
 ### External dependencies
