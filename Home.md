@@ -3,7 +3,7 @@
 [**Principles**](#Principles)<br>
 [Immutability and Functional Design](#Immutability-and-Functional-Design) <br>
 [Modularity](#Modularity) <br>
-[Did we drink the FaaS/Serverless Kool Aid?](#did-we-drink-the-faasserverless-kool-aid) <br>
+[Did we drink the Serverless Kool Aid?](#did-we-drink-the-serverless-kool-aid) <br>
 
 [**Concepts**](#Concepts)<br>
 [Titanoboa Server](#titanoboa-server)<br>
@@ -28,7 +28,7 @@ titanoboba.io started off as an experiment: how would a workflow engine or a bat
 ## Modularity
 titanoboa is platform-agnostic. It does not expect you to run certain type of database or message provider. It is just a simple jar file and you can run it as such with no external dependencies - which is great for agile development & testing. You can use your own choice of message broker if you want the workflows to be distributed across multiple nodes as well as you can use your preferred database to archive the workflow jobs into.
 
-## Did we drink the FaaS/Serverless Kool Aid?
+## Did we drink the Serverless Kool Aid?
 titanoboa approaches these problems in a bit "naughty" way: instead of running a bunch of microservice instances for each (pre-compiled) step of a workflow and orchestrating the flow (as AWS [step functions](https://aws.amazon.com/step-functions/) do) titanoboa server instance can process any workflow step you throw at it - if you wish (and allow it in production, which you may not) - you can even let it compile (eval) and execute new workflow/step code you throw at it during runtime. And you can allow this to happen only for workflow code that comes from your trusted (and tested) repository. This way no downtime (and pretty much no deployment) is required to deploy new workflows on running titanoboa nodes! Also, running multiple versions in parallel is trivial.
 
 Titanoboa does not aim at solving multitenancy problem (and corresponding security concerns) so if you want to run multiple titanoboa instance for separate (and potentially untrusted) users these should be isolated on the container or VM level using adequate technologies and best practices.
