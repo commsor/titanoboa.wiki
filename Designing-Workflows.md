@@ -28,6 +28,7 @@ Apart from `:supertype` there is also `:type` attribute for each step. Currently
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report4.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report4.png )
 
 <br/>
+
 ### `:workload-fn`
 The workload is either defined as: 
 1. <img width="30" height="30" src="https://github.com/mikub/titanoboa/blob/master/doc/clojure.svg"> **clojure library function** that is supposed to be executed (e.g. as a _package/method_ name that is on the classpath or in a library in specified maven repository/artifact):
