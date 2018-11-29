@@ -7,7 +7,7 @@
 
 [**Concepts**](#Concepts)<br>
 [Titanoboa Server](#titanoboa-server)<br>
-[Workflow](@Workflow)<br>
+[Workflow](#Workflow)<br>
 [Workflow Step](#Workflow-Step)<br>
 [Workflow Repository](#Workflow-Repository)<br>
 [Job](#Job)<br>
@@ -70,6 +70,7 @@ A simple workflow definition may look as follows. It consists of two steps - fir
                        :query "select ordernumber, TotalAmount from orders"}}]}
 
 ```
+For further details also refer to [Designing Workflows](https://github.com/mikub/titanoboa/wiki/Designing-Workflows)
 
 ### Workflow Step
 A step is a node in a workflow graph - it can have its own properties and it consists of a workload function that is to be executed when the step is run. The workload is either defined as a library function that is supposed to be executed (e.g. as a package/method name that is on the classpath or in a library in specified maven repository/artifact) or as an anonymous function code (either in **clojure** or **java** at the moment; _other languages are coming_). The workflow function is executed either for its side effects (e.g. sending an email) or for the value(s) it is supposed to return (e.g. load customer data from CRM system).
@@ -96,6 +97,8 @@ There can be couple of different step types (denoted by `:supertype` key in step
 * <img align="left" width="28" height="28"  src="https://github.com/mikub/titanoboa/blob/master/doc/reduce.svg"> **reduce** - performs reduce function over results returned by jobs triggered by a map step
 
 Apart from `:supertype` there is also `:type` attribute for each step. Currently is is just being used by titanoboa GUI for step visualization (to pick a corresponding icon) and also you can use it there to pick  from ready-made step templates - but during job processing it is mostly ignored.
+
+For further details also refer to [Designing Workflows](https://github.com/mikub/titanoboa/wiki/Designing-Workflows)
 
 ### Workflow Repository
 workflow definitions can be stored in a repository. Since titanoboa follows immutability principles, any changes to a flow are stored as a new revision. By default, titanoboa is using a simple implementation of workflow repository that is based on file system - in clustered environment, the repository is supposed to be placed on shared file system.
