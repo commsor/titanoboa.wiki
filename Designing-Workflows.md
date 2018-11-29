@@ -35,6 +35,7 @@ The workload is either defined as:
  ```clojure
  :workload-fn 'titanoboa.tasklet.httpclient/request
  ```
+The function has to have arity of one parameter as job properties are passed as an input onto every workload function that is executed.
 2. <img width="32" height="32" src="https://github.com/mikub/titanoboa/blob/master/doc/java.svg"> **java class** that implements [io.titanoboa.java.IWorkloadFn](https://github.com/mikub/titanoboa-java/blob/master/src/main/java/io/titanoboa/java/IWorkloadFn.java) interface. The class will be used to automatically instantiate a singleton bean (so it has to have a constructor with no argumet) and all subsequent references to it from any workflow-fn will invoke its __invoke__ method:
  ```clojure
  :workload-fn 'io.titanoboa.java.SampleWorkloadImpl
