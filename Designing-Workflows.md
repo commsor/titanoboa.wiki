@@ -36,12 +36,14 @@ The workload is either defined as:
  :workload-fn 'titanoboa.tasklet.httpclient/request
  ```
 The function has to have arity of one parameter as job properties are passed as an input onto every workload function that is executed.
+
 2. <img width="32" height="32" src="https://github.com/mikub/titanoboa/blob/master/doc/java.svg"> **java class** that implements [io.titanoboa.java.IWorkloadFn](https://github.com/mikub/titanoboa-java/blob/master/src/main/java/io/titanoboa/java/IWorkloadFn.java) interface. The class will be used to automatically instantiate a singleton bean (so it has to have a constructor with no argumet) and all subsequent references to it from any workflow-fn will invoke its __invoke__ method:
  ```clojure
  :workload-fn 'io.titanoboa.java.SampleWorkloadImpl
  ```
  or in GUI:
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/java-workload.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/java-workload.png )
+
 3. <img width="30" height="30" src="https://github.com/mikub/titanoboa/blob/master/doc/clojure.svg">  clojure **anonymous function code** wrapped in `titanoboa.exp.Expression` record:
 ```clojure
 (titanoboa.exp/map->Expression {:value "(fn [p] \n  {:message (str \"Hello \" (:name p))})", :type "clojure"})
@@ -50,6 +52,7 @@ or
 ```clojure
 #titanoboa.exp.Expression{:value "(fn [p] \n  {:message (str \"Hello \" (:name p))})", :type "clojure"}
 ```
+
 4. <img width="32" height="32" src="https://github.com/mikub/titanoboa/blob/master/doc/java.svg">  **java lambda function code** wrapped in `titanoboa.exp.Expression` record:
 ```clojure
 #titanoboa.exp.Expression{:value " p -> {String greeting = (String) p.get(\"greeting\");
