@@ -73,6 +73,7 @@ Though anonymous code (options 3. & 4.) is not that usable programmatically, it 
 If multiple `:next` steps are defined and if condition for more than one is fulfilled then setting `:allow-parallel?` to true will enable all these steps (and any following steps and workflow branches) to be executed in parallel. This will effectively branch the execution graph into multiple parallel workflow branches which can be then joined back by using step `:supertype` `:join`.
 
 If `:allow-parallel?` is set to false and multiple match next steps are found, only the first one is used and others are ignored.
+
 <br/>
 
 ### `:next`
