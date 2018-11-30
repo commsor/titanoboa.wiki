@@ -66,3 +66,23 @@ Though anonymous code (options 3. & 4.) is not that usable programmatically, it 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report17-change-details.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report17-change-details.png )
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/java-lambda-workload.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/java-lambda-workload.png )
+
+<br/>
+
+### `:allow-parallel?`
+If multiple `:next` steps are defined and if condition for more than one is fulfilled then setting `:allow-parallel?` to true will enable all these steps (and any following steps and workflow branches) to be executed in parallel. This will effectively branch the execution graph into multiple parallel workflow branches which can be then joined back by using step `:supertype` `:join`.
+
+If `:allow-parallel?` is set to false and multiple match next steps are found, only the first one is used and others are ignored.
+<br/>
+
+### `:next`
+Defines next steps that will be triggered upon completion of current workflow step. Next should be defined as vector of tuples in a format of `["return value of current step" "step-id of next step to be triggered"]`.
+_Return value of current step_ can be a literal or a wildcard (`"*"` or `:*`). String "ERROR" (irrespective of case) is reserved and such next step will be triggered in case of an exception.
+
+```clojure
+[[0 "step-id"]
+ ["some-string" "step-id2"]
+ [false "step-id3"]
+ ["*" "step-id4"]
+ ["ERROR" "step-id5"]]
+```
