@@ -73,7 +73,7 @@ Though anonymous code (options 3. & 4.) is not that usable programmatically, it 
 
 #### Allowed `workflow-fn` **return values**
 
-**Note**: *please note that this applies to `:tasklet` steps only, `:map` and `:reduce` steps are handled differently.
+**Note**: *please note that this applies to `:tasklet` steps only, `:map` and `:reduce` steps are handled differently.*
 
 Return value type | Use |Handling
 --- | --- | ---
