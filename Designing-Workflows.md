@@ -72,7 +72,9 @@ Though anonymous code (options 3. & 4.) is not that usable programmatically, it 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/java-lambda-workload.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/java-lambda-workload.png )
 
 #### Allowed `workflow-fn` **return values**
+
 **Note**: *please note that this applies to `:tasklet` steps only, `:map` and `:reduce` steps are handled differently.
+
 Return value type | Use |Handling
 --- | --- | ---
 literals | *return code* | Literal values are used as workload return value and are matched against `:next` step specification
