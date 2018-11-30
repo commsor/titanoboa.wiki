@@ -14,6 +14,10 @@ A step is a node in a workflow graph - it can have its own properties and it con
           :properties {}}]}
 ```
 ## Step Attributes
+### `:id`
+A String that contains unique name of the step.
+
+
 ### `:supertype`
 There can be couple of different step supertypes (denoted by `:supertype` key in step definition):
 
