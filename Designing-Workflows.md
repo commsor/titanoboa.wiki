@@ -75,7 +75,7 @@ Though anonymous code (options 3. & 4.) is not that usable programmatically, it 
 Return value type | Use |Handling
 --- | --- | ---
 literals | *return code* | Literal values are used as workload return value and are matched against `:next` step specification
-clojure map `clojure.lang.PersistentArrayMap` | *properties* / optional *return code* | <ul><li> if the map contains key `:properties` it is treated as returned properties that will be merged onto job's properties map; </li><li> if no `:properties` key is present the whole map is treated as returned properties; </li><li> if the map contains any key such as `:exit` `:code` `:return-code` `:exit-code` its value will be treated as a `return code`</li></ul>
+clojure map `clojure.lang.PersistentArrayMap` | *properties* / optional *return code* | <ul><li> if the map contains key `:properties` it is treated as returned properties that will be merged onto job's properties map; </li><li> if no `:properties` key is present the whole map is treated as returned properties; </li><li> if the map contains any key such as `:exit` `:code` `:return-code` `:exit-code` its value will be treated as a *return code*</li></ul>
 `java.util.HashMap` | *properties* / optional *return code* | will be converted into a clojure map and treated as such
 <br/>
 
