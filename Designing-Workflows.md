@@ -71,6 +71,12 @@ Though anonymous code (options 3. & 4.) is not that usable programmatically, it 
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/java-lambda-workload.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/java-lambda-workload.png )
 
+#### Allowed `workflow-fn` **return values**
+Return value type | Use |Handling
+--- | --- | ---
+literals | *return code* | Literal values are used as workload return value and are matched against `:next` step specification
+clojure map `clojure.lang.PersistentArrayMap` | *properties* / optional *return code* | <ul><li> if the map contains key `:properties` it is treated as returned properties that will be merged onto job's properties map; </li><li> if no `:properties` key is present the whole map is treated as returned properties; </li><li> if the map contains any key such as `:exit` `:code` `:return-code` `:exit-code` its value will be treated as a `return code`</li></ul>
+`java.util.HashMap` | *properties* / optional *return code* | will be converted into a clojure map and treated as such
 <br/>
 
 ### `:allow-parallel?`
@@ -91,3 +97,9 @@ _Return value of current step_ can be a literal or a wildcard (`"*"` or `:*`). S
  ["*" "step-id4"]
  ["ERROR" "step-id5"]]
 ```
+If "ERROR" is not defined among a step's next steps and its workload-fn throws an exception then the workflow execution will fail at that point and the workflow's end state will be `error`.
+
+<br/>
+
+### `:properties`
+A map (so `clojure.lang.PersistentArrayMap`) of steps properties. It can contain titanoboa.exp.Expressions or clojure quotes (i.e. a list). Upon initialization of the step all expressions/quotes in its properties are evaluated and than the step's properties map is merged onto the workflow job's main properties map (so this way you can technically override values in job's properties). Resulting map is then passed onto `:workload-fn` as its only argument.
