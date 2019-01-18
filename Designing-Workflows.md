@@ -66,7 +66,7 @@ propertiesToReturn.put (\"greeting\" , greeting);
 return clojure.lang.PersistentArrayMap.create(propertiesToReturn);
 }", :type "java"}
 ```
-Though anonymous code (options 3. & 4.) is not that usable programmatically, it is primarily used by GUI for rapid development:
+Though anonymous code (options 3. & 4.) is not that usable programmatically, it is primarily meant to be used in GUI for rapid development:
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report17-change-details.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report17-change-details.png )
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/java-lambda-workload.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/java-lambda-workload.png )
