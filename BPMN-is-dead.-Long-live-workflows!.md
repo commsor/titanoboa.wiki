@@ -21,7 +21,7 @@ When dealing with workflow of tens or even hundreds of steps a space becames an 
 <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow1.png"> **In titanoboa's diagrams, every step can act as a decision. Simply attach multiple links (connectors) to one. Each link carries its own condition.**
 **Titanoboa's steps can all have return values which can be referenced in step's connectors. Any liter value will do. Wildcards are also an option - as are dynamic expressions.**
 
-<br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/><br/> <p/>
+<br/><br/><br/><br/><br/><br/><br/><br/><br/><p/>
 
 ## Round 2: Titanoboa vs. Parallel Gateways
  Symbol  | Standard | Team | Vital Functions | Status
