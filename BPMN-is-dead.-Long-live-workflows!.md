@@ -1,3 +1,4 @@
+# BPMN is dead. Long live workflows!
 Titanoboa is like a bull in a china shop. Wait, actually it is more like a giant snake in a china shop: it may break few things. (Unless it is cold, because you know, it's cold-blooded.)
 
 Not only it is a JVM workflow platform written in a lisp dialect, but it also strives to innovate how complex workflows are visualized. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagrams visualizing such workflow look sleek and man, if you draw it in BPMN it sure will look smart!
@@ -5,9 +6,14 @@ Not only it is a JVM workflow platform written in a lisp dialect, but it also st
 But what about designing a platform that can cater for workflow graphs with n nodes and v vertices? Where n and v are any positive integers? Since titanoboa aims primarily at automated workflows (without human interaction) complex integration workflows are a typical use case.
 
 # Round 1: remove what's not necessary
-When dealing with workflow of tens or even hundreds of steps a space becames an issue. Using existing standards of UML (activity diagram) and BPMN as a starting points, titanoboa tried to remove symbols and objects that are not truly necessary. It challenged some symbols to see if any of them could be removed or combined. Here is how these symbols did:
+When dealing with workflow of tens or even hundreds of steps a space becames an issue. Using existing standards of UML (activity diagram) and BPMN as a starting points, titanoboa tried to remove symbols and objects that are not truly necessary. It challenged some symbols to see if they would defend their place in workflow notation evolution or if any of them would become extinct through natural selection and could be either removed or combined. Here is how these symbols did:
 
-## Titanoboa vs. Exclusive Gateway
- Symbol  | Team | Type | Vital Functions | Status
+## Titanoboa vs. Exclusive Gateway & Decision
+ Symbol  | Standard | Team | Vital Functions | Status
 -------------- | ------------ | ------- | ------------ | ------------
-![](https://github.com/mikub/titanoboa/blob/master/doc/exclusive-gateway-55x54.PNG) | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | KIA
+<img align="left" width="54" height="55"  src="https://github.com/mikub/titanoboa/blob/master/doc/exclusive-gateway-55x54.PNG"> Exclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | KIA
+<img align="left" width="54" src="https://github.com/mikub/titanoboa/blob/master/doc/decision-33x30.PNG"> Decision | UML | Activity | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | Expendable
+
+
+<img align="center" src="https://github.com/mikub/titanoboa/blob/master/doc/flow1.png"> In titanoboa's diagrams, every step can act as a decision. Simply attach multiple links (connectors) to one. Each link carries its own condition.
+Titanoboa's steps can all have return values which can be referenced in step's connectors. Wildcards are also an option as are dynamic expressions.
