@@ -6,10 +6,10 @@ Not only it is a JVM workflow platform written in a lisp dialect, but it also st
 ## But: How to Visualize Huge Complex Workflows?
 But what about designing a platform that can cater for workflow graphs with n nodes and v vertices? Where n and v are any positive integers? Since titanoboa aims primarily at automated workflows (without human interaction) complex integration workflows are a typical use case.
 
-# Remove what's not necessary
+## Remove what's not necessary
 When dealing with workflow of tens or even hundreds of steps a space becames an issue. Using existing standards of UML (activity diagram) and BPMN as a starting points, titanoboa tried to remove symbols and objects that are not truly necessary. It challenged some symbols to see if they would defend their place in workflow notation ecosystem or if any of them would become extinct through natural selection and could be either removed or combined. Here is how these symbols did:
 
-## Round 1: Titanoboa vs. Decisions
+### Round 1: Titanoboa vs. Decisions
  Symbol  | Standard | Team | Vital Functions | Status
 -------------- | ------------ | ------- | ------------ | ------------
 <img align="center" width="54" height="55"  src="https://github.com/mikub/titanoboa/blob/master/doc/exclusive-gateway-55x54.PNG"> Exclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | KIA
@@ -23,7 +23,7 @@ When dealing with workflow of tens or even hundreds of steps a space becames an 
 
 <br/><br/><br/><br/><br/><br/><p/>
 
-## Round 2: Titanoboa vs. Parallel Gateways
+### Round 2: Titanoboa vs. Parallel Gateways
  Symbol  | Standard | Team | Vital Functions | Status
 -------------- | ------------ | ------- | ------------ | ------------
 <img align="center" src="https://github.com/mikub/titanoboa/blob/master/doc/parallel-gateway-57x57.PNG"> Parallel Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | Deceased
