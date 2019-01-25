@@ -10,7 +10,7 @@ There are clearly situations where too much of verbosity is a bad thing. One can
 ## But: How to Visualize Large Complex Workflows?
 But what about designing a platform that can cater for workflow graphs with n nodes and v vertices? Where n and v are any positive integers? Since titanoboa aims primarily at automated workflows (without human interaction) complex integration workflows are a typical use case. Reduced verbosity of functional (lispy) languages is definitely a paradigm that could help us here.
 
-Lo and behold a complex workflow:
+Lo and behold: a complex workflow:
 <img src="https://github.com/mikub/titanoboa/blob/master/doc/Fib7.gif">
 (To simulate a workflow of any arbitrary complexity, I tend to simply visualize an algorithm for nth Fibonacci number calculation (in this case it is the 7th). You can see that the workflow has ~70 steps in total and at one point it can run up to 21 parallel threads.)
 
