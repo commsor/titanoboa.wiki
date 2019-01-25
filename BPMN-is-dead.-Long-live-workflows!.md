@@ -3,11 +3,15 @@ Titanoboa is like a bull in a china shop. Wait, actually it is more like a giant
 
 Not only it is a JVM workflow platform written in a lisp dialect, but it also strives to innovate how complex workflows are visualized. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagrams visualizing such workflow look sleek and man, if you draw it in BPMN it sure will look smart!
 
+So yes, there is no denying that too verbose is sometimes good, and that BPMN sure has its wide area of use cases where it does its job just right.
+
+There are clearly situations where too much of verbosity is a bad thing. One can even wonder and ask if the verbosity of BPEL and BPMN is inherent to verbosity of programming languages used by its creators?
+
 ## But: How to Visualize Huge Complex Workflows?
-But what about designing a platform that can cater for workflow graphs with n nodes and v vertices? Where n and v are any positive integers? Since titanoboa aims primarily at automated workflows (without human interaction) complex integration workflows are a typical use case.
+But what about designing a platform that can cater for workflow graphs with n nodes and v vertices? Where n and v are any positive integers? Since titanoboa aims primarily at automated workflows (without human interaction) complex integration workflows are a typical use case. Reduced verbosity of functional (lispy) languages is definitely a paradigm that could help us here.
 
 ## Remove what's not necessary
-When dealing with workflow of tens or even hundreds of steps a space becames an issue. Using existing standards of UML (activity diagram) and BPMN as a starting points, titanoboa tried to remove symbols and objects that are not truly necessary. It challenged some symbols to see if they would defend their place in workflow notation ecosystem or if any of them would become extinct through natural selection and could be either removed or combined. Here is how these symbols did:
+When dealing with workflow of tens or even hundreds of steps a space becomes an issue. Using existing standards of UML (activity diagram) and BPMN as a starting points, titanoboa tried to remove symbols and objects that are not truly necessary. It challenged some symbols to see if they would defend their place in workflow notation ecosystem or if any of them would become extinct through natural selection and could be either removed or combined. Here is how these symbols did:
 
 ### Round 1: Titanoboa vs. Decisions
  Symbol  | Standard | Team | Vital Functions | Status
@@ -30,4 +34,9 @@ When dealing with workflow of tens or even hundreds of steps a space becames an 
 <img align="center" src="https://github.com/mikub/titanoboa/blob/master/doc/inclusive-gateway-54x53.PNG"> Inclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | Missing
 
 
+
 <br/>
+
+<img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> If parallel flow is enabled on a particular step, its all outbound connectors can be executed in parallel (denoted by dashed connectors' line). Condition can still be defined (to reflect Inclusive Gateway's behavior) and wildcards can be used (to cater for "Parallel Gateway" use case).
+
+<br/><br/><br/><br/><br/><br/><p/>
