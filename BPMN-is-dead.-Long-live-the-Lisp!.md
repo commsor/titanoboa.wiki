@@ -58,3 +58,5 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **This one is a draw! Turns out we need joins, so even in titanoboa we have steps with `:supertype :join`. Visually however these are still just normal steps as need to rendezvous is already implied by multiple inbound connectors. You can still use join icon to denote this of course, but you are free to change the icon to anything else if you see fit.**
 
 <br/><br/><br/><br/><br/><br/><p/>
+
+In the next section I will talk a bit about how titanoboa uses [D3 Force layout](https://github.com/d3/d3-force) to visualize large workflows.
