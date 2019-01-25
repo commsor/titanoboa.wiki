@@ -18,7 +18,7 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 -------------- | ------------ | ------- | ------------ | ------------
 <img align="center" width="54" height="55"  src="https://github.com/mikub/titanoboa/blob/master/doc/exclusive-gateway-55x54.PNG"> Exclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | KIA
 <img align="center" width="54" src="https://github.com/mikub/titanoboa/blob/master/doc/decision-33x30.PNG"> Decision | UML | Activity | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | Expendable
-
+<img align="center" width="56" height="56"  src="https://github.com/mikub/titanoboa/blob/master/doc/tasklet.svg"> Tasklet | Titanoboa | Titanoboa | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_90health.png) | Alive 
 
 <br/>
 
