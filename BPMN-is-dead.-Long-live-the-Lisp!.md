@@ -37,6 +37,6 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 
 <br/>
 
-<img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> If parallel flow is enabled on a particular step, its all outbound connectors can be executed in parallel (denoted by dashed connectors' line). Condition can still be defined (to reflect Inclusive Gateway's behavior) and wildcards can be used (to cater for "Parallel Gateway" use case).
+<img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **If parallel flow is enabled on a particular step, its all outbound connectors can be executed in parallel (denoted by dashed connectors' line). Condition can still be defined (to reflect Inclusive Gateway's behavior) and wildcards can be used (to cater for "Parallel Gateway" use case).**
 
 <br/><br/><br/><br/><br/><br/><p/>
