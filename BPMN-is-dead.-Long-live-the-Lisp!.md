@@ -1,4 +1,4 @@
-# BPMN is dead. Long live the Lisp!
+# Revisiting workflows: BPMN is dead. Long live the Lisp!
 Titanoboa is like a bull in a china shop. Wait, actually it is more like a [giant snake](https://en.wikipedia.org/wiki/Titanoboa) in a china shop: it may break few things. (Unless it is cold in there, because you know, it's cold-blooded.)
 
 Not only it is a JVM workflow platform written in a _lisp dialect_, but it also strives to innovate how **complex workflows** are visualized. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagrams visualizing such workflow look sleek and man, if you draw it in BPMN it sure will look smart!
@@ -39,5 +39,18 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 <br/>
 
 <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **If parallel flow is enabled on a particular step, its all outbound connectors can be executed in parallel (denoted by dashed connectors' line). Condition can still be defined (to reflect Inclusive Gateway's behavior) and wildcards can be used (to cater for "Parallel Gateway" use case).**
+
+<br/><br/><br/><br/><br/><br/><p/>
+
+### Round 3: Titanoboa vs. Join
+ Symbol  | Standard | Team | Vital Functions | Status
+-------------- | ------------ | ------- | ------------ | ------------
+<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/join-66x57.PNG"> Join | UML | Activity | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_13health.png) | Survived
+<img align="center"  width="28" height="28" src="https://github.com/mikub/titanoboa/blob/master/doc/join.svg"> Join | Titanoboa | Titanoboa | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_13health.png) | Survived 
+
+
+<br/>
+
+<img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **This one is a draw! Turns out we need joins, so even in titanoboa we have steps with `:supertype :join`. Visually however these are still just normal steps as need to rendezvous is already implied by multiple inbound connectors.**
 
 <br/><br/><br/><br/><br/><br/><p/>
