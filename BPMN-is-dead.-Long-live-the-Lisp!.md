@@ -11,7 +11,8 @@ There are clearly situations where too much of verbosity is a bad thing. One can
 But what about designing a platform that can cater for workflow graphs with n nodes and v vertices? Where n and v are any positive integers? Since titanoboa aims primarily at automated workflows (without human interaction) complex integration workflows are a typical use case. Reduced verbosity of functional (lispy) languages is definitely a paradigm that could help us here.
 
 <img src="https://github.com/mikub/titanoboa/blob/master/doc/Fib7.gif">
-To simulate a complex workflow, we can simply visualize algorithm for nth Fibonacci number calculation (in this case 7th). You can see that the workflow has 71 steps in total and at one point it can run up to 21 parallel threads.
+Lo and behold: a complex workflow.
+To simulate a complex workflow, we can simply visualize algorithm for nth Fibonacci number calculation (in this case it is the 7th). You can see that the workflow has ~70 steps in total and at one point it can run up to 21 parallel threads.
 
 ## Remove what's not necessary
 When dealing with workflow of tens or even hundreds of steps a space becomes an issue. Using existing standards of UML (activity diagram) and BPMN as a starting points, titanoboa tried to remove symbols and objects that are not truly necessary. It challenged some symbols to see if they would defend their place in workflow notation ecosystem or if any of them would become extinct through natural selection and could be either removed or combined. Here is how these symbols did:
