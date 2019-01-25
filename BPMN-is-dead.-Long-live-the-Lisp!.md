@@ -59,4 +59,6 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 
 <br/><br/><br/><br/><br/><br/><p/>
 
+Read more about titanoboa's workflow design [here](https://github.com/mikub/titanoboa/wiki/Designing-Workflows).
+
 In the next section I will talk a bit about how titanoboa uses [D3 Force layout](https://github.com/d3/d3-force) to visualize large workflows.
