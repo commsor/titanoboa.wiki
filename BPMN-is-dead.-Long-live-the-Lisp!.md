@@ -7,7 +7,7 @@ _So yes, there is no denying that too verbose is sometimes good, and that BPMN s
 
 There are clearly situations where too much of verbosity is a bad thing. One can even wonder and ask if the verbosity of BPEL and BPMN is inherent to verbosity of programming languages used by its creators?
 
-## But: How to Visualize Huge Complex Workflows?
+## But: How to Visualize Large Complex Workflows?
 But what about designing a platform that can cater for workflow graphs with n nodes and v vertices? Where n and v are any positive integers? Since titanoboa aims primarily at automated workflows (without human interaction) complex integration workflows are a typical use case. Reduced verbosity of functional (lispy) languages is definitely a paradigm that could help us here.
 
 ## Remove what's not necessary
