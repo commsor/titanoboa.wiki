@@ -1,9 +1,9 @@
 # BPMN is dead. Long live the Lisp!
 Titanoboa is like a bull in a china shop. Wait, actually it is more like a giant snake in a china shop: it may break few things. (Unless it is cold, because you know, it's cold-blooded.)
 
-Not only it is a JVM workflow platform written in a lisp dialect, but it also strives to innovate how complex workflows are visualized. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagrams visualizing such workflow look sleek and man, if you draw it in BPMN it sure will look smart!
+Not only it is a JVM workflow platform written in a _lisp dialect_, but it also strives to innovate how **complex workflows** are visualized. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagrams visualizing such workflow look sleek and man, if you draw it in BPMN it sure will look smart!
 
-So yes, there is no denying that too verbose is sometimes good, and that BPMN sure has its wide area of use cases where it does its job just right.
+_So yes, there is no denying that too verbose is sometimes good, and that BPMN sure has its wide area of use cases where it does its job just right._
 
 There are clearly situations where too much of verbosity is a bad thing. One can even wonder and ask if the verbosity of BPEL and BPMN is inherent to verbosity of programming languages used by its creators?
 
