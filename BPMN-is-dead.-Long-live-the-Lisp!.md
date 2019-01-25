@@ -16,8 +16,8 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 ### Round 1: Titanoboa vs. Decisions
  Symbol  | Standard | Team | Vital Functions | Status
 -------------- | ------------ | ------- | ------------ | ------------
-<img align="center" width="28" height="28"  src="https://github.com/mikub/titanoboa/blob/master/doc/exclusive-gateway-55x54.PNG"> Exclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | KIA
-<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/decision-33x30.PNG"> Decision | UML | Activity | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | Expendable
+<img align="center" width="28" height="28"  src="https://github.com/mikub/titanoboa/blob/master/doc/exclusive-gateway-55x54.PNG"> Exclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~KIA~~
+<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/decision-33x30.PNG"> Decision | UML | Activity | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~Expendable~~
 <img align="center"  width="28" height="28" src="https://github.com/mikub/titanoboa/blob/master/doc/tasklet.svg"> Tasklet | Titanoboa | Titanoboa | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_90health.png) | Alive 
 
 <br/>
@@ -30,9 +30,9 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 ### Round 2: Titanoboa vs. Parallel Gateways
  Symbol  | Standard | Team | Vital Functions | Status
 -------------- | ------------ | ------- | ------------ | ------------
-<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/parallel-gateway-57x57.PNG"> Parallel Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | Deceased
-<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/inclusive-gateway-54x53.PNG"> Inclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | Missing
-<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/UML-fork.PNG"> Fork | UML | Activity | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | K.O.
+<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/parallel-gateway-57x57.PNG"> Parallel Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~Deceased~~
+<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/inclusive-gateway-54x53.PNG"> Inclusive Gateway | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~Missing~~
+<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/UML-fork.PNG"> Fork | UML | Activity | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~K.O.~~
 <img align="center"  width="28" height="28" src="https://github.com/mikub/titanoboa/blob/master/doc/tasklet.svg"> Tasklet | Titanoboa | Titanoboa | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_90health.png) | Alive 
 
 
