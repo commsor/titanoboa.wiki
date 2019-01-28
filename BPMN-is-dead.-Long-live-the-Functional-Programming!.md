@@ -68,7 +68,7 @@ Also joins are steps like any other and can define a task that is executed right
 
 **For sake of being concise, titanoboa also does not require "End". The workflow simply ends when the workflow graph traversal is finished and there are no further nodes in the graph to process. As with gateways, you still can add step(s) that denote an end if you wish - but you don't have to!**
 
-### Summary
+## Summary
 So if you want - for instance when dealing with too complex workflows - you can design your workflows in less verbose, more concise way in titanoboa:
 
  BPMN  | Titanoboa
