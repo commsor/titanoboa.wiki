@@ -28,7 +28,7 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 
 <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow1.png"> **In titanoboa's diagrams, every step can act as a decision. Simply attach multiple links (connectors) to one. Each link carries its own condition.**
 **Titanoboa's steps can all have return values which can be referenced in step's connectors. Any literal value will do. Wildcards are also an option - as are dynamic expressions.**
-** Also if you want to use gateways in titanoboa (and thus define more explicit, verbose workflows), you still can - simply add a separate step that will just serve as a gateway!**
+**Also if you want to use gateways in titanoboa (and thus define more explicit, verbose workflows), you still can - simply add a separate step that will just serve as a gateway!**
 
 <br/><br/><br/><br/><br/><p/>
 
@@ -45,7 +45,7 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 
 <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **If parallel flow is enabled on a particular step, its all outbound connectors can be executed in parallel (denoted by dashed connectors' line). Condition can still be defined (to reflect Inclusive Gateway's behavior) and wildcards can be used (to cater for "Parallel Gateway" use case).**
 
-<br/><br/><br/><br/><br/><br/><p/>
+<br/><br/><br/><br/><br/><p/>
 
 ### Round 3: Titanoboa vs. Join
  Symbol  | Standard | Team | Vital Functions | Status
