@@ -1,7 +1,7 @@
 # Revisiting workflows: BPMN is dead. Long live the Functional Programming!
 Titanoboa is like a bull in a china shop. Wait, actually it is more like a [giant snake](https://en.wikipedia.org/wiki/Titanoboa) in a china shop: it may break few things. (Unless it is cold in there, because you know, it's cold-blooded.)
 
-Not only it is a JVM workflow platform written in a _lisp dialect_, but it also strives to innovate how **complex workflows** are visualized and modeled. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagram visualizing such workflow looks sleek and man, if you draw it in BPMN it sure will look smart!
+Not only it is a JVM workflow platform written in a [_lisp dialect_](https://clojure.org/), but it also strives to innovate how **complex workflows** are visualized and modeled. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagram visualizing such workflow looks sleek and man, if you draw it in [BPMN](https://en.wikipedia.org/wiki/Business_Process_Model_and_Notation) it sure will look smart!
 
 _So yes, there is no denying that too verbose is sometimes good, and that BPMN sure has its wide area of use cases where it does its job just right._
 
@@ -55,7 +55,8 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 
 <br/>
 
-<img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **This one is a draw! Turns out we need joins, so even in titanoboa we have steps with `:supertype :join`. Visually however these are still just normal steps as need to rendezvous is already implied by multiple inbound connectors. You can still use join icon to denote this of course, but you are free to change the icon to anything else if you see fit.**
+<img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **This one is a draw! Turns out we need joins, so even in titanoboa we have steps with `:supertype :join`. Visually however these are still just normal steps as need to rendezvous is already implied by multiple inbound connectors. You can still use join icon to denote this of course, but you are free to change the icon to anything else if you see fit.
+Also joins are steps like any other and can define a task that is executed right after a (successful) join.**
 
 <br/><br/><br/><br/><br/><br/><p/>
 
