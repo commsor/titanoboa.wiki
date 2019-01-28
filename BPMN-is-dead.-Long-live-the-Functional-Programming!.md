@@ -30,7 +30,7 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 **Titanoboa's steps can all have return values which can be referenced in step's connectors. Any literal value will do. Wildcards are also an option - as are dynamic expressions.**
 **Also if you want to use gateways in titanoboa (and thus define more explicit, verbose workflows), you still can - simply add a separate step that will just serve as a gateway!**
 
-<br/><br/><br/><br/><br/><p/>
+<br/><br/><br/><br/><p/>
 
 ### Round 2: Titanoboa vs. Parallel Gateways
  Symbol  | Standard | Team | Vital Functions | Status
@@ -59,7 +59,7 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> **This one is a draw! Turns out we need joins, so even in titanoboa we have steps with `:supertype :join`. Visually however these are still just normal steps as need to rendezvous is already implied by multiple inbound connectors. You can still use join icon to denote this of course, but you are free to change the icon to anything else if you see fit.
 Also joins are steps like any other and can define a task that is executed right after a (successful) join.**
 
-<br/><br/><br/><br/><br/><br/><p/>
+<br/><br/><br/><br/><p/>
 
 ### Round 4: Titanoboa vs. End
  Symbol  | Standard | Team | Vital Functions | Status
