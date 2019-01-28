@@ -27,9 +27,10 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 <br/>
 
 <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow1.png"> **In titanoboa's diagrams, every step can act as a decision. Simply attach multiple links (connectors) to one. Each link carries its own condition.**
-**Titanoboa's steps can all have return values which can be referenced in step's connectors. Any liter value will do. Wildcards are also an option - as are dynamic expressions.**
+**Titanoboa's steps can all have return values which can be referenced in step's connectors. Any literal value will do. Wildcards are also an option - as are dynamic expressions.**
+** Also if you want to use gateways in titanoboa (and thus define more explicit, verbose workflows), you still can - simply add a separate step that will just serve as a gateway!**
 
-<br/><br/><br/><br/><br/><br/><p/>
+<br/><br/><br/><br/><br/><p/>
 
 ### Round 2: Titanoboa vs. Parallel Gateways
  Symbol  | Standard | Team | Vital Functions | Status
@@ -59,6 +60,20 @@ When dealing with workflow of tens or even hundreds of steps a space becomes an 
 Also joins are steps like any other and can define a task that is executed right after a (successful) join.**
 
 <br/><br/><br/><br/><br/><br/><p/>
+
+### Round 4: Titanoboa vs. End
+ Symbol  | Standard | Team | Vital Functions | Status
+-------------- | ------------ | ------- | ------------ | ------------
+<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/bpmn_end.PNG"> End | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~Missing~~
+
+**For sake of being concise, titanoboa also does not require "End". The workflow simply ends when the workflow graph traversal is finished and there are no further nodes in the graph to process. As with gateways, you still can add step(s) that denote an end if you wish - but you don't have to!**
+
+### Summary
+So if you want - for instance when dealing with too complex workflows - you can design your workflows in less verbose, more concise way in titanoboa:
+
+ BPMN  | Titanoboa
+-------------- | ------------
+<img align="right" src="https://github.com/mikub/titanoboa/blob/master/doc/bpmn_sample.PNG"> | <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> 
 
 Read more about titanoboa's workflow design [here](https://github.com/mikub/titanoboa/wiki/Designing-Workflows).
 
