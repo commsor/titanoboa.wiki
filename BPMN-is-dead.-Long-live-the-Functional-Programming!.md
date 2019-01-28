@@ -76,5 +76,3 @@ So if you want - for instance when dealing with too complex workflows - you can 
 <img align="right" src="https://github.com/mikub/titanoboa/blob/master/doc/bpmn_sample.PNG"> | <img align="left" src="https://github.com/mikub/titanoboa/blob/master/doc/flow2.png"> 
 
 Read more about titanoboa's workflow design [here](https://github.com/mikub/titanoboa/wiki/Designing-Workflows).
-
-In the next section I will talk a bit about how titanoboa uses [D3 Force layout](https://github.com/d3/d3-force) to visualize large workflows.
