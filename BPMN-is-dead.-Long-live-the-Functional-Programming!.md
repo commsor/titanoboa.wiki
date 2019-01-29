@@ -64,7 +64,7 @@ Also joins are steps like any other and can define a task that is executed right
 ### Round 4: Titanoboa vs. End
  Symbol  | Standard | Team | Vital Functions | Status
 -------------- | ------------ | ------- | ------------ | ------------
-<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/bpmn_end.PNG"> End | BPMN | Gateway | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~Missing~~
+<img align="center" width="28" src="https://github.com/mikub/titanoboa/blob/master/doc/bpmn_end.PNG"> End | BPMN | Event Type | ![](https://github.com/mikub/titanoboa/blob/master/doc/doom_0health.png) | ~~Missing~~
 
 **For sake of being concise, titanoboa also does not require "End". The workflow simply ends when the workflow graph traversal is finished and there are no further nodes in the graph to process. As with gateways, you still can add step(s) that denote an end if you wish - but you don't have to!**
 
