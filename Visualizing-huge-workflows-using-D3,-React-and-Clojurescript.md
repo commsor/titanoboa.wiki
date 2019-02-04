@@ -53,4 +53,9 @@ Small, medium as well as big workflows look cool: <br/>
 
 <img align="center" src="http://www.titanoboa.io/sample-graph.gif" width="500px"/>
 
+<br/>
+
 <img align="center" src="https://github.com/mikub/titanoboa/blob/master/doc/Fib7.gif" width="600px">
+
+
+Read more about titanoboa [here](https://github.com/mikub/titanoboa/wiki/Home). Also look at titanoboa.io
