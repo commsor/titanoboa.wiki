@@ -6,5 +6,6 @@ Another issue that arises when dealing with large workflows, is **how to visuali
 We clearly need some heuristics so as the workflow graph nodes are positioned the best based on the number of adjacent nodes, vertices and overall structure of the graph.
 
 ## D3 to the rescue
-<img src="http://dataviscourse.net/tutorials/lectures/lecture-d3-layouts/images/force_layout.gif"/> 
+<img src="http://dataviscourse.net/tutorials/lectures/lecture-d3-layouts/images/force_layout.gif">
+ 
 [D3](https://d3js.org/)'s [Force module](https://github.com/d3/d3-force) implements a [velocity Verlet](https://en.wikipedia.org/wiki/Verlet_integration) numerical integrator for simulating physical forces on particles. In the domain of information visualization, physical simulations are useful for studying networks and hierarchies.
