@@ -1,5 +1,5 @@
 # Revisiting workflows: BPMN is dead. Long live the Functional Programming!
-Titanoboa is like a bull in a china shop. Wait, actually it is more like a [giant snake](https://en.wikipedia.org/wiki/Titanoboa) in a china shop: it may break few things. (Unless it is cold in there, because you know, it's cold-blooded.)
+[Titanoboa](https://github.com/mikub/titanoboa) is like a bull in a china shop. Wait, actually it is more like a [giant snake](https://en.wikipedia.org/wiki/Titanoboa) in a china shop: it may break few things. (Unless it is cold in there, because you know, it's cold-blooded.)
 
 Not only it is a JVM workflow platform written in a [_lisp dialect_](https://clojure.org/), but it also strives to innovate how **complex workflows** are visualized and modeled. If a workflow has only a few steps/activities in it, it is anyone's game: pretty much any diagram visualizing such workflow looks sleek and man, if you draw it in [BPMN](https://en.wikipedia.org/wiki/Business_Process_Model_and_Notation) it sure will look smart!
 
