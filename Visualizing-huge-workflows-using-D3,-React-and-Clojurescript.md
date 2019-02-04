@@ -49,13 +49,13 @@ Following snippet outlines how the main part is being done in titanoboa:
 ```
 
 ## The Result:
-Small, medium as well as big workflows look cool: <br/>
+Small and medium workflows look cool: <br/>
 
 <img align="center" src="http://www.titanoboa.io/sample-graph.gif" width="500px"/>
 
 <br/>
+... and so do the large ones:
+<img align="center" src="https://github.com/mikub/titanoboa/blob/master/doc/Fib7.gif" width="700px">
 
-<img align="center" src="https://github.com/mikub/titanoboa/blob/master/doc/Fib7.gif" width="600px">
 
-
-Read more about titanoboa [here](https://github.com/mikub/titanoboa/wiki/Home). Also look at titanoboa.io
+Read more about titanoboa [here](https://github.com/mikub/titanoboa/wiki/Home). Also look at https://titanoboa.io
