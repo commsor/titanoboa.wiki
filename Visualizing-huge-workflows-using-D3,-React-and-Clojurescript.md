@@ -51,6 +51,6 @@ Following snippet outlines how the main part is being done in titanoboa:
 ## The Result:
 Small, medium as well as big workflows look cool: <br/>
 
-<img align="left" src="http://www.titanoboa.io/sample-graph.gif" width="300px"/>
+<img align="center" src="http://www.titanoboa.io/sample-graph.gif" width="500px"/>
 
-<img align="right" src="https://github.com/mikub/titanoboa/blob/master/doc/Fib7.gif" width="500px">
+<img align="center" src="https://github.com/mikub/titanoboa/blob/master/doc/Fib7.gif" width="600px">
