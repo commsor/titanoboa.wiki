@@ -9,3 +9,4 @@ We clearly need some heuristics so as the workflow graph nodes are positioned th
 <img src="http://dataviscourse.net/tutorials/lectures/lecture-d3-layouts/images/force_layout.gif">
  
 [D3](https://d3js.org/)'s [Force module](https://github.com/d3/d3-force) implements a [velocity Verlet](https://en.wikipedia.org/wiki/Verlet_integration) numerical integrator for simulating physical forces on particles. In the domain of information visualization, physical simulations are useful for studying networks and hierarchies.
+This is exactly what we need! All-in-all, titanoboa's [workflows](https://github.com/mikub/titanoboa/wiki/Designing-Workflows) are defined just as graphs.
