@@ -12,7 +12,7 @@ Since I often need to provision new titanoboa instances in cloud (mainly AWS) I 
 
 And it actually worked! I did not give titanoboa any breaks and I leveraged fully its parallel processing capabilities (even found a bug in the process), so whatever tasks can be run in parallel, they are.
 
-The workflow basically creates a clean AWS setup with dedicated RDS, EFS and EC2 instance with clean titanoboa set up and running. 
+The workflow basically creates a clean AWS setup with dedicated RDS, EFS and EC2 instances with fresh titanoboa setup  running. 
 Step-by-step it does following:
 * using provided AWS credentials (or credentials set in env properties) and EC2 key pair it:
 * obtains information about user's default VPC and its subnets
