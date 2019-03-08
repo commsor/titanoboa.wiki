@@ -40,5 +40,10 @@ Step-by-step it does following:
 Among other details the workflow returns also the DNS of the newly set up server so you can just paste it into your browser and straight away connect to your newly set up titanoboa server!
 
 ## Main Properties
+There are few notable job properties that must be configured properly for the job to run:
+<img src="https://www.titanoboa.io/doc/job-aws-deploy-properties.png">
 
+Since the EC2 server will be opened to world, it is paramount that the titanoboa instance to be installed is secured properly using JWT and accessible only via HTTPS.
+The workflow therefore assumes SSL keystore and another keypair for JWT will be provided, with their respective passwords being provided in the titanoboa config file (boa_server_config.clj). All these necessary resources and configs are specified under `:configs-upload->ec2` property.
 
+Other notable properties include **AWS credentials** for the AWS API calls - either they contain just the `:endpoint` (region) to be used (in which case credentials are expected to be set in environmental properties) or they can contain also the `:access-key` and `:secret-key`)
