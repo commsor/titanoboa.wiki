@@ -12,6 +12,7 @@ Since I often need to provision new titanoboa instances in cloud (mainly AWS) I 
 
 And it actually worked! I did not give titanoboa any breaks and I leveraged fully its parallel processing capabilities (even found a bug in the process), so whatever tasks can be run in parallel, they are.
 
+## The Workflow
 The workflow basically creates a clean AWS setup with dedicated RDS, EFS and EC2 instances with fresh titanoboa setup  running. 
 Step-by-step it does following:
 * using provided AWS credentials (or credentials set in env properties) and EC2 key pair it:
@@ -37,4 +38,7 @@ Step-by-step it does following:
 <img src="https://www.titanoboa.io/doc/job-aws-deploy-success.png">
 
 Among other details the workflow returns also the DNS of the newly set up server so you can just paste it into your browser and straight away connect to your newly set up titanoboa server!
+
+## Main Properties
+
 
