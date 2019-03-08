@@ -13,6 +13,7 @@ Since I often need to provision new titanoboa instances in cloud (mainly AWS) I 
 And it actually worked! I did not give titanoboa any breaks and I leveraged fully its parallel processing capabilities (even found a bug in the process), so whatever tasks can be run in parallel, they are.
 
 ## The Workflow
+The whole workflow can be found in this [github repository](https://github.com/mikub/titanoboa-sample-workflows/tree/master/deploy-to-aws).
 The workflow basically creates a clean AWS setup with dedicated RDS, EFS and EC2 instances with fresh titanoboa setup  running. 
 Step-by-step it does following:
 * using provided AWS credentials (or credentials set in env properties) and EC2 key pair it:
@@ -46,4 +47,25 @@ There are few notable job properties that must be configured properly for the jo
 Since the EC2 server will be opened to world, it is paramount that the titanoboa instance to be installed is secured properly using JWT and accessible only via HTTPS.
 The workflow therefore assumes SSL keystore and another keypair for JWT will be provided, with their respective passwords being provided in the titanoboa config file (boa_server_config.clj). All these necessary resources and configs are specified under `:configs-upload->ec2` property.
 
-Other notable properties include **AWS credentials** for the AWS API calls - either they contain just the `:endpoint` (region) to be used (in which case credentials are expected to be set in environmental properties) or they can contain also the `:access-key` and `:secret-key`)
+**Note**: _it is perfectly possible just to create a new keystore with keypair on the fly as a part of the workflow, it is just that I did not need that yet. At some stage I might look into actually provisioning a static IP and a subdomain with a certificate signed by a cert authority (or use AWS ELB to handle that) which will make it a very interesting use case._
+
+Other notable properties include **AWS credentials** for the AWS API calls - either they contain just the `:endpoint` (region) to be used (in which case credentials are expected to be set in environmental properties) or they can contain also the `:access-key` and `:secret-key`). You can also specify main RDS username/password that will be used as well as path to private key to be used to SSH into the EC2 instance.
+
+## Notable Steps
+
+### create-rds-db
+In this step's properties you can actually specify which DB to provision (at this stage I use only Postgres), its storage etc.
+<img src="https://www.titanoboa.io/doc/job-aws-deploy-rds_step.png">
+
+### launch-ec2
+Launches new EC2 instance based on specified AMI and other properties. A big part of this step is specifying User Data, note how properties are extracted via using the expressions:
+<img src="https://www.titanoboa.io/doc/job-aws-deploy-ec2_step.png">
+
+### sftp-configs
+Uploads all the necessary configs (including auto generated DB config) to EC2 server. Note how multiple SFTP puts are specified in the properties:
+<img src="https://www.titanoboa.io/doc/job-aws-deploy-sftp_step.png">
+
+### ssh
+Runs titanoboa scripts to create a necessary DB schema and also provisions some initial titanoboa users. Currently the credentials are specified directly within this step but nothing prevents us from separating the user credentials list as a separate property (ideally on the job's level) - the same way as expressions in EC2 user data are handled.
+<img src="https://www.titanoboa.io/doc/job-aws-deploy-ssh_step.png">
+
