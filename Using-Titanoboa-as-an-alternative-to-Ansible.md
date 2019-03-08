@@ -4,7 +4,7 @@ My initial aim was to use it as a lightweight and flexible Enterprise Service Bu
 
 But even in companies with heavy focus on services, there is often a need for a simple lightweight-yet-robust integration layer that can be used as a wrapper for those (legacy) systems that cannot cater for particular API requirements. Also often you need to orchestrate various API calls and you just cannot (or do not want to) offload the orchestration onto the client.
 
-But somehow, almost by accident, **I just found out I can use titanoboa for radically different purpose: IT automation**. This means using it to automate builds and deployments. Something you normally use Cheff/Puppet for or - if you are concerned about using agents (as I am) - [Ansible](https://www.ansible.com/).
+But somehow, almost by accident, **I just found out I can also use titanoboa for radically different purpose: IT automation**. This means using it to automate builds and deployments. Something you normally use Cheff/Puppet for or - if you are concerned about using agents (as I am) - [Ansible](https://www.ansible.com/).
 
 Since I often need to provision new titanoboa instances in cloud (mainly AWS) I had a bunch of scripts to do that and was going to use Ansible to put more structure to it. But before I did that I just tried an experiment: how would titanoboa handle such workflow? And I went on and built it:
 
