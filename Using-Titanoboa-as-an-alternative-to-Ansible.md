@@ -40,6 +40,25 @@ Step-by-step it does following:
 
 Among other details the workflow returns also the DNS of the newly set up server so you can just paste it into your browser and straight away connect to your newly set up titanoboa server!
 
+## Dependencies
+This job required following external dependencies to be added to titanoboa's setup:
+```clojure
+{:coordinates [[com.amazonaws/aws-java-sdk-s3 "1.11.237"]
+               [com.amazonaws/aws-java-sdk-rds "1.11.237"]
+               [com.amazonaws/aws-java-sdk-ec2 "1.11.237"]
+               [com.amazonaws/aws-java-sdk-efs "1.11.237"]
+               [io.titanoboa.tasklet/ssh "0.1.0"]]
+ :require [[amazonica.aws.s3]
+           [amazonica.aws.s3transfer]
+           [amazonica.aws.ec2]
+           [amazonica.aws.rds]
+           [amazonica.aws.elasticfilesystem]
+           [io.titanoboa.tasklet.ssh]]
+ :import []
+ :repositories {"central" "https://repo1.maven.org/maven2/"
+                "clojars" "https://clojars.org/repo"}}
+```
+
 ## Main Properties
 There are few notable job properties that must be configured properly for the job to run:
 <img src="https://www.titanoboa.io/doc/job-aws-deploy-properties.png">
