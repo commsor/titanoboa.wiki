@@ -92,4 +92,4 @@ Currently the new users' credentials are specified directly within this step but
 
 
 As mentioned above, the whole workflow can be found in this [github repository](https://github.com/mikub/titanoboa-sample-workflows/tree/master/deploy-to-aws).
-Red more about tianoboa on our [wiki](https://github.com/mikub/titanoboa/wiki).
+Read more about tianoboa on our [wiki](https://github.com/mikub/titanoboa/wiki).
