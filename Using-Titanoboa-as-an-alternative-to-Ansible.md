@@ -85,6 +85,7 @@ Uploads all the necessary configs (including auto generated DB config) to EC2 se
 <img src="https://www.titanoboa.io/doc/job-aws-deploy-sftp_step.png">
 
 ### ssh
-Runs titanoboa scripts to create a necessary DB schema and also provisions some initial titanoboa users. Currently the credentials are specified directly within this step but nothing prevents us from separating the user credentials list as a separate property (ideally on the job's level) - the same way as expressions in EC2 user data are handled.
+Runs titanoboa scripts to create a necessary DB schema and also provisions some initial titanoboa users. 
+Then it starts titanoboa server.
+Currently the new users' credentials are specified directly within this step but nothing prevents us from separating the user credentials list as a separate property (ideally on the job's level) - the same way as expressions in EC2 user data are handled.
 <img src="https://www.titanoboa.io/doc/job-aws-deploy-ssh_step.png">
-
