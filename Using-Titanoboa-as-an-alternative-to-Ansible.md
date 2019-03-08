@@ -89,3 +89,7 @@ Runs titanoboa scripts to create a necessary DB schema and also provisions some 
 Then it starts titanoboa server.
 Currently the new users' credentials are specified directly within this step but nothing prevents us from separating the user credentials list as a separate property (ideally on the job's level) - the same way as expressions in EC2 user data are handled.
 <img src="https://www.titanoboa.io/doc/job-aws-deploy-ssh_step.png">
+
+
+As mentioned above, the whole workflow can be found in this [github repository](https://github.com/mikub/titanoboa-sample-workflows/tree/master/deploy-to-aws).
+Red more about tianoboa on our [wiki](https://github.com/mikub/titanoboa/wiki).
