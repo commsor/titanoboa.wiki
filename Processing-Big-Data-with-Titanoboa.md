@@ -60,8 +60,9 @@ The reduce function expects two arguments current aggregate value and an item to
          counts (:word-counts item)]
          (update value :shakes-counts #(merge-with + % counts))))
 ```
+To maintain high availability, reduce steps can define commit interval after which an intermediary result is committed into a log on a file system. This way even in a case of a failover, a new node that will resume processing of the reduce step will not have to start from the beginning, but just from the latest commit.
 
+## Result
 As a result we get an (unordered) map of words' frequencies as a part of the job's properties:
 [<img src="https://titanoboa.io/doc/map-reduce-properties.png">](https://titanoboa.io/doc/map-reduce-properties.png)
 
-To maintain high availability, reduce steps can define commit interval after which an intermediary result is committed into a log on a file system. This way even in a case of a failover, a new node that will resume processing of the reduce step will not have to start from the beginning, but just from the latest commit.
