@@ -66,5 +66,7 @@ To maintain high availability, reduce steps can define commit interval after whi
 As a result we get an (unordered) map of words' frequencies as a part of the job's properties:
 [<img src="https://titanoboa.io/doc/map-reduce-properties.png">](https://titanoboa.io/doc/map-reduce-properties.png)
 
+By default, the GUI shows only limited number of records (first 100 items by default), but if you run the workflow directly via titanoboa's REST API, you can see all the words' counts:
+<img src="https://titanoboa.io/doc/map-reduce-postman.png">
 
 The whole example can be found [here](https://github.com/mikub/titanoboa-sample-workflows/tree/master/shakespeare).
