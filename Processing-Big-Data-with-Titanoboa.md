@@ -66,3 +66,5 @@ To maintain high availability, reduce steps can define commit interval after whi
 As a result we get an (unordered) map of words' frequencies as a part of the job's properties:
 [<img src="https://titanoboa.io/doc/map-reduce-properties.png">](https://titanoboa.io/doc/map-reduce-properties.png)
 
+
+The whole example can be found [here](https://github.com/mikub/titanoboa-sample-workflows/tree/master/shakespeare).
