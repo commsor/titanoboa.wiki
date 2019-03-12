@@ -20,14 +20,44 @@ There are two workflow step [supertypes](https://github.com/mikub/titanoboa/wiki
 Here we can create a simple workflow that will count each word's occurrence in works of William Shakespeare.
 
 First map step will simply return a list of files to process - and will trigger a separate workflow "count-words" for each of them. If we wanted to be more elaborate, we could further break down each play into smaller pieces, but for now this will do.
-[<img src="https://titanoboa.io/doc/map-reduce-amp.png">](https://titanoboa.io/doc/map-reduce-map.png)
+Note the `:jobdef-name` step property that defines which workflow to run.
+[<img src="https://titanoboa.io/doc/map-reduce-map.png">](https://titanoboa.io/doc/map-reduce-map.png)
+
+The workload function is as follows:
+```clojure
+(fn [{:keys [source-folder-path] :as p}]
+  (mapv 
+     (fn [i] {:properties {:txt-file i}})
+     (-> source-folder-path
+         java.io.File. 
+         file-seq
+         rest)))
+```
 
 Then there is the "word-count" workflow: it is a simple workflow with a single step, it will parse a file passed onto it and count word's frequencies in it and return it as a map.
 [<img src="https://titanoboa.io/doc/map-reduce-count.png">](https://titanoboa.io/doc/map-reduce-count.png)
 
+The workload function for the count step is as follows:
+```clojure
+ (fn [properties]
+   {:word-counts  (-> properties
+		   	:txt-file
+       			slurp
+       			(.split "[^a-zA-Z']+")
+       			frequencies)})
+```
+
 The last step is a reduce step:
 It takes all the results for "word-count" workflow and performs the reduce function over it - in this case it simply uses addition to sum all the counts together.
 [<img src="https://titanoboa.io/doc/map-reduce-reduce.png">](https://titanoboa.io/doc/map-reduce-reduce.png)
+
+reduce function:
+```clojure
+(fn [value item]
+  (let [value (or value {}) 
+         counts (get-in item [ :word-counts])]
+         (update-in value [ :shakes-counts ] #(merge-with + % counts))))
+```
 
 As a result we get an (unordered) map of words' frequencies as a part of the job's properties:
 [<img src="https://titanoboa.io/doc/map-reduce-properties.png">](https://titanoboa.io/doc/map-reduce-properties.png)
