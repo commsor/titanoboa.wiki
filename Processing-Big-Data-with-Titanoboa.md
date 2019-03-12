@@ -33,6 +33,8 @@ The workload function is as follows:
          file-seq
          rest)))
 ```
+In general, the "map" workload function is expected to return a sequence of maps. Each of these maps is then used as initial properties when instantiating the "count-words" child workflows.
+
 
 Then there is the "word-count" workflow: it is a simple workflow with a single step, it will parse a file passed onto it and count word's frequencies in it and return it as a map.
 [<img src="https://titanoboa.io/doc/map-reduce-count.png">](https://titanoboa.io/doc/map-reduce-count.png)
@@ -51,15 +53,15 @@ The last step is a reduce step:
 It takes all the results for "word-count" workflow and performs the reduce function over it - in this case it simply uses addition to sum all the counts together.
 [<img src="https://titanoboa.io/doc/map-reduce-reduce.png">](https://titanoboa.io/doc/map-reduce-reduce.png)
 
-reduce function:
+The reduce function expects two arguments current aggregate value and an item to aggregate - in this case properties from each step:
 ```clojure
 (fn [value item]
   (let [value (or value {}) 
-         counts (get-in item [ :word-counts])]
-         (update-in value [ :shakes-counts ] #(merge-with + % counts))))
+         counts (:word-counts item)]
+         (update value :shakes-counts #(merge-with + % counts))))
 ```
 
 As a result we get an (unordered) map of words' frequencies as a part of the job's properties:
 [<img src="https://titanoboa.io/doc/map-reduce-properties.png">](https://titanoboa.io/doc/map-reduce-properties.png)
 
-
+To maintain high availability, reduce steps can define commit interval after which an intermediary result is committed into a log on a file system. This way even in a case of a failover, a new node that will resume processing of the reduce step will not have to start from the beginning, but just from the latest commit.
