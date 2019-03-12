@@ -14,5 +14,19 @@ There are two workflow step [supertypes](https://github.com/mikub/titanoboa/wiki
 * <img align="left" width="28" height="28"  src="https://titanoboa.io/doc/reduce.svg"> **:reduce** - performs reduce function over results returned by jobs triggered by a map step
 <br/>
 
-## Obligatory Hello World: Counting Words in Shakespeare
+## Obligatory Hello World: Counting Occurrences of Each Word in Shakespeare
+Here we can create a simple workflow that will count each word's occurrence in works of William Shakespeare.
+
+<img src="https://titanoboa.io/doc/map-reduce-finished.png">
+
+First map step will simply return a list of files to process - and will trigger a separate workflow "count-words" for each of them. If we wanted to be more elaborate, we could further break down each play into smaller pieces, but for now this will do.
+
+Then there is the "word-count" workflow: it is a simple workflow with a single step, it will parse a file passed onto it and count word's frequencies in it and return it as a map.
+
+The last step is a reduce step:
+It takes all the results for "word-count" workflow and performs the reduce function over it - in this case it simply uses addition to sum all the counts together.
+
+As a result we get an (unordered) map of words' frequencies as a part of the job's properties:
+<img src="https://titanoboa.io/doc/map-reduce-properties.png">
+
 
