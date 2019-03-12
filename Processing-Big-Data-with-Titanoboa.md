@@ -17,7 +17,7 @@ There are two workflow step [supertypes](https://github.com/mikub/titanoboa/wiki
 ## Obligatory Hello World: Counting Occurrences of Each Word in Shakespeare
 Here we can create a simple workflow that will count each word's occurrence in works of William Shakespeare.
 
-[<img src="https://titanoboa.io/doc/map-reduce-finished.png">]("https://titanoboa.io/doc/map-reduce-finished.png")
+[<img src="https://titanoboa.io/doc/map-reduce-finished.png">](https://titanoboa.io/doc/map-reduce-finished.png)
 
 First map step will simply return a list of files to process - and will trigger a separate workflow "count-words" for each of them. If we wanted to be more elaborate, we could further break down each play into smaller pieces, but for now this will do.
 
