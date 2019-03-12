@@ -4,6 +4,8 @@ You can also fine-tune how performant and robust your Big Data processing will b
 
 If on the other hand you are using _a job channel that does not persist messages_ you will probably have **more performant** set up (but less robust). ...And of course you can combine these two approaches (it is perfectly possible to use multiple [job channels](https://github.com/mikub/titanoboa/wiki#job-channel) and [core systems](https://github.com/mikub/titanoboa/wiki#Core-Systems) in one titanoboa server.
 
+[<img src="https://titanoboa.io/doc/map-reduce-finished.png">](https://titanoboa.io/doc/map-reduce-finished.png)
+
 Ultimately, if you use SQS queue as a job channel, your processing can have unlimited scalability while being most robust - your titanoboa servers can be located across multiple regions and availability zones!
 
 But lets not get ahead of ourselves and start from the beginning:
@@ -17,14 +19,15 @@ There are two workflow step [supertypes](https://github.com/mikub/titanoboa/wiki
 ## Obligatory Hello World: Counting Occurrences of Each Word in Shakespeare
 Here we can create a simple workflow that will count each word's occurrence in works of William Shakespeare.
 
-[<img src="https://titanoboa.io/doc/map-reduce-finished.png">](https://titanoboa.io/doc/map-reduce-finished.png)
-
 First map step will simply return a list of files to process - and will trigger a separate workflow "count-words" for each of them. If we wanted to be more elaborate, we could further break down each play into smaller pieces, but for now this will do.
+[<img src="https://titanoboa.io/doc/map-reduce-amp.png">](https://titanoboa.io/doc/map-reduce-map.png)
 
 Then there is the "word-count" workflow: it is a simple workflow with a single step, it will parse a file passed onto it and count word's frequencies in it and return it as a map.
+[<img src="https://titanoboa.io/doc/map-reduce-count.png">](https://titanoboa.io/doc/map-reduce-count.png)
 
 The last step is a reduce step:
 It takes all the results for "word-count" workflow and performs the reduce function over it - in this case it simply uses addition to sum all the counts together.
+[<img src="https://titanoboa.io/doc/map-reduce-reduce.png">](https://titanoboa.io/doc/map-reduce-reduce.png)
 
 As a result we get an (unordered) map of words' frequencies as a part of the job's properties:
 [<img src="https://titanoboa.io/doc/map-reduce-properties.png">](https://titanoboa.io/doc/map-reduce-properties.png)
