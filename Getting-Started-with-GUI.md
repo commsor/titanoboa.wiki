@@ -17,6 +17,15 @@ Normally you could add these dependencies in titanoboa's "system" tab, but if yo
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report0.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report0.png )
 
+**Edit**:
+in most recent titanoboa versions, we are now using [titanoboa's predefined steps](https://github.com/mikub/titanoboa-tasklets)
+for both pdf generation as well as for s3 upload. 
+The maven dependencies now look as follows:
+```
+[io.titanoboa.tasklet/pdf "0.1.0"]
+[io.titanoboa.tasklet/aws-s3 "0.1.0"]
+```
+
 # Creating a sample workflow
 
 1. **Create a new workflow** definition called "generate-report"
