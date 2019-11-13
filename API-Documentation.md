@@ -31,7 +31,7 @@ Request Attribute | Type | Use
 :revision | String | job definition revision
 :jobdef | map | Alternatively, an anonymous job definition can be provided instead of job definition name
 :properties | map | Overwrite values of job properties
-:files | map | Files to be stored into job folder before the job is started. The format of the attribute is {"file name" #bytes}
+:files | map | Files to be stored into job folder before the job is started. The format of the attribute is {"file name" #bytes}; in json format the format is a base64 encoded string.
 :sync | Boolean | Should block till the job is finished? Defaults to false.
 
 #### Example Request Body (JSON)
