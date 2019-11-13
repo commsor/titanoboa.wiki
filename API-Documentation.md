@@ -267,7 +267,7 @@ Success Return Code|
 }
 ```
 
-### Start Job via Webhook - simplified api
+### Start Job via a Webhook (simplified api)
 Starts a new job in an asynchronous mode and immediately returns job id. If a revision number is not provided in the URL a latest revision is automatically used.
 
 #### Request
