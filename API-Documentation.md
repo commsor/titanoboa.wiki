@@ -36,7 +36,7 @@ Request Attribute | Type | Use
 
 #### Example Request Body (JSON)
 ```javascript
-{"jobdef-name":"test","sync":true,"properties":{"name":"World"}}
+{"jobdef-name":"test","sync":true,"properties":{"name":"World"},"files":{"testfile.txt":"aGVsbG8gaGVsbG8gdHVybiB5b3VyIHJhZGlvIG9u"}}
 ```
 
 #### Response
