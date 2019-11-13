@@ -266,6 +266,21 @@ Success Return Code|
     }
 }
 ```
+
+### Start Job via Webhook - simplified api
+Starts a new job in an asynchronous mode and immediately returns job id. If a revision number is not provided in the URL a latest revision is automatically used.
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+POST |  application/json <br> application/transit+json <br> application/transit+msgpack | /systems/{system id}/jobs/{jobdef-name}
+POST |  application/json <br> application/transit+json <br> application/transit+msgpack | /systems/{system id}/jobs/{jobdef-name}/{revision}
+
+#### Request Attributes
+Request Attribute | Type | Use
+-------------- | ------------ | -------
+any | any | the whole request body will be automatically transformed into a properties map
+
 ## Repository API
 
 ### Get all job definitions
