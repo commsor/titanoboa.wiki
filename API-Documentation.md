@@ -3,6 +3,7 @@
 **[Job API](#job-api)**|
 -------------- |
 [Start Job](#start-job)|
+[Start Job via a Webhook (Simplified API)(#start-job-via-a-webhook-simplified-api)|
 
 **[Repository API](#repository-api)**|
 -------------- |
