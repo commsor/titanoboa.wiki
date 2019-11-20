@@ -271,6 +271,7 @@ Success Return Code|
 ### Start Job via a Webhook (simplified api)
 Starts a new job in an asynchronous mode and immediately returns job id. Job definition name is specified in the URL and there is no required schema or a structure for the request body. The whole request body will be automatically transformed into a properties map (EDN) dynamically.
 If a revision number is not provided in the URL the latest revision is automatically used.
+
 **Note:** Each Webhook can be separately secured via [Security Extensions](https://github.com/mikub/titanoboa/wiki/Server-Configuration#security-extensions-for-webhooks)
 
 #### Request
