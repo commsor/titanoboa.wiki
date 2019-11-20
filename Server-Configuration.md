@@ -131,7 +131,8 @@ To unsign webhook requests from Github, one could use following custom security 
                                                                         (let [payload-signature (str "sha1=" (pandect.algo.sha1/sha1-hmac payload "qnscAdgRlkIhAUPY44oiexBKtQbGY0orf7OV1I50"))]
                                                                           (if (crypto.equality/eq? payload-signature x-hub-signature)
                                                                             (assoc request :auth-user "github")
-                                                                            {:status 401 :body "x-hub-signature does not match"}))))}}```
+                                                                            {:status 401 :body "x-hub-signature does not match"}))))}}
+```
 
 This extension is simple and would just need following dependencies added to the External dependencies file:
 ```clojure
@@ -141,4 +142,4 @@ This extension is simple and would just need following dependencies added to the
            [crypto.equality]]}
 ```
 
-This way all requests going to URI `/systems/%3Acore/jobs/github2slack` will authenticated using this custom security extension.
+This way all requests going to URI `/systems/%3Acore/jobs/github2slack` (i.e. all requests starting a job "github2slack")  will be authenticated using this custom security extension.
