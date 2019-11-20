@@ -101,3 +101,33 @@ Following sample is more extensive as it contains an archival system (that archi
                                                :password "postgres"
                                                :finished-jobs-chan archival-queue-local}}}))
 ```
+
+### Security configuration
+Titanoboa supports **JWT** authentication. It can be easily configured as a part of the `server-config` under `:auth-conf` key:
+```clojure
+                             :auth? true
+                             :auth-conf {:privkey "auth_privkey.pem"
+                                         :passphrase "Ilovetitanoboa!"
+                                         :pubkey  "auth_pubkey.pem"}
+                             :auth-ds-ks [:auth-system :system :db-pool]
+```
+`:auth-conf` contains information regarding private/public key used for signing and `:auth-ds-ks` should provide link to a system property that provides a connection to the user database (more specifically to a datasource).
+
+In this particular case it is the `:auth-system` defined in `:systems-catalogue` and the datasource is `:db-pool` so the whole keyword sequence is `[:auth-system :system :db-pool]`.
+
+### Security extensions for webhooks
+Each job definition has its own webhook URI that can be used to start a job. Naturally not all consumers of webhooks will support JWT - and so titanoboa makes it possible to define custom authentication function for any URI. In case an extension function is defined for give URI and no JWT token is found, this function is then used to authenticate. It takes the request as an argument and it is supposed to return a transformed request (e.g. to add `:auth-user` to the request or to return `{:status 401}` instead etc.)
+
+For example **Github** can call [webhooks](https://developer.github.com/webhooks), but it does not support JWT, instead it can provide a HMAC hex digest of the request body as a [signature](https://developer.github.com/webhooks/securing/).
+To unsign webhook requests from Github, one could use following custom security extension in `server-config`:
+```clojure
+:auth-conf       {:privkey    "auth_privkey.pem"
+                  :passphrase "Ilovetitanoboa!"
+                  :pubkey     "auth_pubkey.pem"
+                  :extensions {"/systems/%3Acore/jobs/github2slack" (fn [request]
+                                                                      (let [x-hub-signature (get-in request [:headers "x-hub-signature"])
+                                                                            payload (slurp (:body request))]
+                                                                        (let [payload-signature (str "sha1=" (pandect.algo.sha1/sha1-hmac payload "qnscAdgRlkIhAUPY44oiexBKtQbGY0orf7OV1I50"))]
+                                                                          (if (crypto.equality/eq? payload-signature x-hub-signature)
+                                                                            (assoc request :auth-user "github")
+                                                                            {:status 401 :body "x-hub-signature does not match"}))))}}```
