@@ -134,7 +134,7 @@ To unsign webhook requests from Github, one could use following custom security 
                                                                             {:status 401 :body "x-hub-signature does not match"}))))}}
 ```
 
-This extension is simple and would just need following dependencies added to the External dependencies file:
+This extension is simple and would just need following dependencies added to the [External dependencies file](#external-dependencies):
 ```clojure
 {:coordinates [[pandect "0.6.1"]
                [crypto-equality "1.0.0"]]
