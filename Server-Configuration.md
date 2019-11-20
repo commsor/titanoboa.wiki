@@ -118,6 +118,7 @@ In this particular case it is the `:auth-system` defined in `:systems-catalogue`
 ### Security extensions for webhooks
 Each job definition has its own webhook URI that can be used to start a job. Naturally not all consumers of webhooks will support JWT - and so titanoboa makes it possible to define custom authentication function for any URI. In case an extension function is defined for give URI and no JWT token is found, this function is then used to authenticate. It takes the request as an argument and it is supposed to return a transformed request (e.g. to add `:auth-user` to the request or to return `{:status 401}` instead etc.)
 
+#### Github example
 For example **Github** can call [webhooks](https://developer.github.com/webhooks), but it does not support JWT, instead it can provide a HMAC hex digest of the request body as a [signature](https://developer.github.com/webhooks/securing/).
 To unsign webhook requests from Github, one could use following custom security extension in `server-config`:
 ```clojure
@@ -131,3 +132,13 @@ To unsign webhook requests from Github, one could use following custom security 
                                                                           (if (crypto.equality/eq? payload-signature x-hub-signature)
                                                                             (assoc request :auth-user "github")
                                                                             {:status 401 :body "x-hub-signature does not match"}))))}}```
+
+This extension is simple and would just need following dependencies added to the External dependencies file:
+```clojure
+{:coordinates [[pandect "0.6.1"]
+               [crypto-equality "1.0.0"]]
+ :require [[pandect.algo.sha1]
+           [crypto.equality]]}
+```
+
+This way all requests going to URI `/systems/%3Acore/jobs/github2slack` will authenticated using this custom security extension.
