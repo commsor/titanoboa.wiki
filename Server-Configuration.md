@@ -6,7 +6,7 @@ boa.server.dependencies.path | clj file containing a map with external dependenc
 boa.server.config.path | server configuration clj file - this clj file will be evaluated in `titanoboa.server` namespace and allows for very flexible server configuration since additional code may be executed. Primarily this clj file may alter var `titanoboa.server/server-config`
 
 ### External dependencies
-External dependencies are specified in a clj file containing a map that it may contain maven repositories, maven coordinates and items that need to be required or imported.These dependedcies can be added during titanoboa runtime (!) and can be freely used in server configuration as well as in any workflows.
+External dependencies are specified in a clj file containing a map with maven repositories, maven coordinates and items that need to be required or imported. These dependencies can be added during titanoboa's runtime (!) and can be freely used in server configuration as well as in any workflows.
 
 External dependencies file sample:
 ```clojure
