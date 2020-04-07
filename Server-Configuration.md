@@ -34,6 +34,24 @@ This file is also visible via titanoboa's GUI (under _systems_ tab) and can be e
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report0.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report0.png )
 
+####  Using Private S3 Maven Repositories
+It is possible also to reference maven repositories stored in an S3 bucket. To enable this, stop titanoboa server and add following dependency into ext-dependencies.clj:
+`[s3-wagon-private "1.3.4"]`
+and also add following line of code at the end of server config clj file:
+```clojure
+(cemerick.pomegranate.aether/register-wagon-factory! "s3p" #(org.springframework.build.aws.maven.PrivateS3Wagon.))
+```
+
+You then should be able to add S3 repos into your ext-dependencies.clj file in a format as follows:
+```clojure
+ :repositories {"central" "https://repo1.maven.org/maven2/"
+                "clojars" "https://clojars.org/repo"
+                "privateS3"  {:url           "s3p://bucket/releases/"
+                           :username         "xxxxxxxx"
+                           :passphrase       "xxxxxxxx"
+                           :private-key-file "/key/file/path"}}}
+```
+
 ### Server properties
 Server properties sample:
 ```clojure
