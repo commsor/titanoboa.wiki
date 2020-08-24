@@ -13,7 +13,7 @@ In particular we will use following maven dependencies:
 [com.amazonaws/aws-java-sdk-s3 "1.11.237"]
 [clj-pdf "2.2.33"]
 ```
-You can add these dependencies in titanoboa's "system" tab under "External Dependencies":
+You can add these dependencies in titanoboa's "systems" tab under "External Dependencies":
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report0.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report0.png )
 
