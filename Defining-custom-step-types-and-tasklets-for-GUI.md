@@ -9,7 +9,7 @@ You too can create your own predefined step types. The benefit of doing so is as
 By adding a new step type this step type will appear on the step type drop down list:
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report4.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report4.png )
 
-The approach to the step types and their predefined templates is **immutable**: You can pick from the step type's template what you like and merge it to the step you are currently editing:
+The approach to the step types and their predefined templates is **immutable**: Upon selecting a template, you can pick from the step type's template what you like and merge it to the step you are currently editing:
 
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report5.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report5.png )
 
@@ -17,3 +17,7 @@ The approach to the step types and their predefined templates is **immutable**: 
 
 This means you can delete or edit whatever you don't like in the template and keep just what you need before merging it. After merging the step type template into your step you can keep editing the step without actually affecting the step type template. But it also means that any further edits to the step type template **will not** retroactively update the step you used it for. 
 This is a key concept that needs to be kept in mind. The reasoning I had for this was that usually the workflows themselves are logical units that work end-to-end and are tested as such. Step type templates on the other hand are there just to speed up the implementation process, so I do not treat them as first class citizens in this regard.
+
+# Adding a New Template to Step Types Repository
+Just as the workflows are stored and versioned in a repository, so are the step types. By default they are located under `/steps-repo` folder in your titanoboa root folder.
+Too add a new step type, simply create a folder with appropriate name and then create an EDN file in it following the naming conventions `step-type-name.XXX.edn` where XXX is a three digit version number. For use in GUI only the latest one is picked up at this stage (unlike workflows where you can browse the history and open/invoke older revisions).
