@@ -19,5 +19,17 @@ This means you can delete or edit whatever you don't like in the template and ke
 This is a key concept that needs to be kept in mind. The reasoning I had for this was that usually the workflows themselves are logical units that work end-to-end and are tested as such. Step type templates on the other hand are there just to speed up the implementation process, so I do not treat them as first class citizens in this regard.
 
 # Adding a New Template to Step Types Repository
-Just as the workflows are stored and versioned in a repository, so are the step types. By default they are located under `/steps-repo` folder in your titanoboa root folder.
-Too add a new step type, simply create a folder with appropriate name and then create an EDN file in it following the naming conventions `step-type-name.XXX.edn` where XXX is a three digit version number. For use in GUI only the latest one is picked up at this stage (unlike workflows where you can browse the history and open/invoke older revisions).
+Just as the workflows are stored and versioned in a repository, so are the step types. By default they are located under `/steps-repo` folder in your titanoboa root folder. Otherwise its location can be defined in [server configuration](https://github.com/mikub/titanoboa/wiki/Server-Configuration#server-properties) file under `:steps-repo-path` property.
+
+Too add a new step type, simply create a folder with appropriate name and then create an EDN file in it following naming conventions `step-type-name.XXX.edn` where XXX is a three digit version number. 
+For use in GUI only the latest one is picked up at this stage (unlike workflows where you can browse the history and open/invoke older revisions).
+
+## Step Type file structure
+As with workflow definitions, the structure is simple. It may contain whatever parts of a [step definition](https://github.com/mikub/titanoboa/wiki/Designing-Workflows#designing-steps) you need - `:properties`, `:workload-fn` or `:description`. It should however contain `:type` (matching its file and folder name) and `:supertype`:
+```clojure
+{:type :aws-ec2-list,
+ :supertype :tasklet,
+ :description "Lists all EC2 instances for all reservations.\nReturns :ec2-instances key with list of instances as a value:\n{:ec2-instances [{instance1 map} {instance2 map} ...]}",
+ :properties {:credentials {:access-key "", :secret-key "", :endpoint "eu-central-1"}},
+ :workload-fn #titanoboa.exp.Expression{:value "io.titanoboa.tasklet.aws.ec2/list-instances", :type "clojure"}}
+```
