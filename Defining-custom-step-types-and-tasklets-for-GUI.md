@@ -35,3 +35,9 @@ As with workflow definitions, the structure is simple. It may contain whatever p
  :properties {:credentials {:access-key "", :secret-key "", :endpoint "eu-central-1"}},
  :workload-fn #titanoboa.exp.Expression{:value "io.titanoboa.tasklet.aws.ec2/list-instances", :type "clojure"}}
 ```
+
+## Adding custom icons
+If you wish to add your own custom svg icon to your step, you will have to add it in two places:
+1. As an svg image under titanoboa's GUI resources: [https://github.com/mikub/titanoboa-gui/tree/master/public/assets/svg/step-icons]
+This is inside the titanoboa jar, under the `/public` folder. This svg icon will be shown on the drop down list when choosing step type as well as under the jobs tab when listing the jobs and their current (or last) step.
+2. As 
