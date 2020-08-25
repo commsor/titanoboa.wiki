@@ -2,7 +2,7 @@ Though it is easy to rapidly develop new workflow steps directly from GUI, there
 
 You too can create your own predefined step types. The benefit of doing so is as follows:
 1. In GUI you can than use it when creating a new workflow step and pick from these ready-made step templates
-2. Also in GUI you can pick a corresponding icon for step visualization
+2. You can also define a corresponding icon for such step visualization in GUI
 
 **Note:** _During job processing itself step types are mostly ignored, so their main purpose is for step visualization and ease of definition in GUI._
 
