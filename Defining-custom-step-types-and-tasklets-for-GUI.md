@@ -70,3 +70,4 @@ The `:icon-inactive` is optional.
 
 ## Reloading your changes
 to reload your changes simply click the refresh button next to your workflow definitions search button in the GUI.
+[![]( https://titanoboa.io/doc/step-repo-refresh.png )](https://titanoboa.io/doc/step-repo-refresh.png )
