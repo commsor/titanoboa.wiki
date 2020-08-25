@@ -69,4 +69,4 @@ This is inside the titanoboa jar, under the `/public` folder. This svg icon will
 The `:icon-inactive` is optional.
 
 ## Reloading your changes
-to reload your changes simply click the refresh button next to your workflow definitions list in the GUI.
+to reload your changes simply click the refresh button next to your workflow definitions search button in the GUI.
