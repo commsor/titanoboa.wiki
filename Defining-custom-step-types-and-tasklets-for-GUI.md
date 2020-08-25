@@ -24,6 +24,8 @@ Just as the workflows are stored and versioned in a repository, so are the step 
 Too add a new step type, simply create a folder with appropriate name and then create an EDN file in it following naming conventions `step-type-name.XXX.edn` where XXX is a three digit version number. 
 For use in GUI only the latest one is picked up at this stage (unlike workflows where you can browse the history and open/invoke older revisions).
 
+[![]( https://titanoboa.io/doc/step-repo.png )](https://titanoboa.io/doc/step-repo.png )
+
 ## Step Type file structure
 As with workflow definitions, the structure is simple. It may contain whatever parts of a [step definition](https://github.com/mikub/titanoboa/wiki/Designing-Workflows#designing-steps) you need - `:properties`, `:workload-fn` or `:description`. It should however contain `:type` (matching its file and folder name) and `:supertype`:
 ```clojure
