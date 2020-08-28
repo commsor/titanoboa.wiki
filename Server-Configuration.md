@@ -1,7 +1,7 @@
 [**External dependencies**](#External-dependencies)<br>
 [**Server properties**](#Server-properties)<br>
 [**Security configuration**](#Security-configuration)<br>
-[**Systems Configuration**](#Systems-Configuration-System-Catalogue-and-Systems-Config)<br>
+[**Systems Configuration - System Catalogue and Systems Config**](#systems-configuration---system-catalogue-and-systems-config)<br>
 
 There are two main system properties that titanoboa server checks during its startup:
 
