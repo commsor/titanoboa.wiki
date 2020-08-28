@@ -2,8 +2,8 @@
 [**Server properties**](#Server-properties)<br>
 [Security configuration](#Security-configuration)<br>
 [Systems Configuration - System Catalogue and Systems Config](#systems-configuration---system-catalogue-and-systems-config)<br>
-[Core Systems](#core-systems)
-[Non-core Systems](#Non--core-systems)
+[Core Systems](#core-systems)<br>
+[Non-core Systems](#non-core-systems)<br>
 
 There are two main system properties that titanoboa server checks during its startup:
 
