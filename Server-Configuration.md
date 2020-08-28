@@ -5,7 +5,7 @@ There are two main system properties that titanoboa server checks during its sta
 boa.server.dependencies.path | clj file containing a map with external dependencies that need to be loaded - it may contain maven repositories, coordinates and items that need to be required or imported; the dependencies are loaded before the server configuration is which allows for great extensibility, e.g. if proper dependencies are added to external dependencies file then in the server configuration a user may define additional systems for 3rd party RDBS or MQ connection pooling etc...<br/> If this system property is not defined, titanoboa uses a default configuration _ext-dependencies.clj_ stored in the root of titanoboa's jar. It will be extracted from the jar upon startup and thus may not retain any changes if titanoboa is repeatedly restarted.
 boa.server.config.path | server configuration clj file - this clj file will be evaluated in `titanoboa.server` namespace and allows for very flexible server configuration since additional code may be executed. Primarily this clj file may alter var `titanoboa.server/server-config`. <br/> If this system property is not defined, titanoboa uses a default configuration _boa-server-config.clj_ stored in the root of titanoboa's jar.
 
-### External dependencies
+# External dependencies
 External dependencies are specified in a clj file containing a map with maven repositories, maven coordinates and items that need to be required or imported. These dependencies can be added during titanoboa's runtime (!) and can be freely used in server configuration as well as in any workflows.
 
 External dependencies file sample:
@@ -52,7 +52,7 @@ You then should be able to add S3 repos into your ext-dependencies.clj file in a
                            :private-key-file "/key/file/path"}}}
 ```
 
-### Server properties
+# Server properties
 Server properties sample:
 ```clojure
 (in-ns 'titanoboa.server)
@@ -122,7 +122,7 @@ Following sample is more extensive as it contains an archival system (that archi
                                                :finished-jobs-chan archival-queue-local}}}))
 ```
 
-### Security configuration
+## Security configuration
 Titanoboa supports **JWT** authentication. It can be easily configured as a part of the `server-config` under `:auth-conf` key:
 ```clojure
                              :auth? true
@@ -163,3 +163,28 @@ This extension is simple and would just need following dependencies added to the
 ```
 
 This way all requests going to URI `/systems/%3Acore/jobs/github2slack` (i.e. all requests starting a job "github2slack")  will be authenticated using this custom security extension.
+
+## Systems Configuration - System Catalogue and Systems Config
+
+### Core Systems
+All systems are specified in the server config under systems catalogue map (`:systems-catalogue`) as follows:
+```clojure
+                    :systems-catalogue        {:core  {:system-def #'titanoboa.system.local/local-core-system
+                                                       :worker-def #'titanoboa.system.local/local-worker-system
+                                                       :autostart  true
+                                                       :worker-count 2}}
+```
+The map `:systems-catalogue` contains all systems (core and non-core). Core systems are identified simply by having also a `:worker-def` property specified. The id of the system (`:core` in this example) could of course be different, but `:core` is the most used convention.
+Nothing is preventing titanoboa from running multiple core systems, with different ids, presumably running on different MQ providers.
+
+`:system-def` and `:worker-def` point to declaration of core and worker systems that should be used. 
+`:worker-count` specifies how many workers should by started on startup. If not specified, titanoboa will start the same number of workers as is the number of CPUs of given server. As this reading does not always work in all versions of java in virtualized environment (older versions of java return the physical number, not the virtual) it is recommended to be set in any virtualized environment.
+
+In titanoboa's community edition, following two core systems are provided out of the box:
+
+**Job Channel MQ Provider**| **Core System** | **Worker System**
+-------------- | ------------ | ------------
+In-memory `core.async` queues | [titanoboa.system.local/local-core-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/local.clj#L20) | [titanoboa.system.local/local-worker-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/local.clj#L43)
+Rabbit MQ | [titanoboa.system.rabbitmq/distributed-core-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/rabbitmq.clj#L21) | [titanoboa.system.rabbitmq/distributed-worker-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/rabbitmq.clj#L103)
+
+
