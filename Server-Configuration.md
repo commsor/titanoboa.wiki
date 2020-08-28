@@ -200,13 +200,13 @@ In-memory `core.async` queues | [titanoboa.system.local/local-core-system](https
 Rabbit MQ | [titanoboa.system.rabbitmq/distributed-core-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/rabbitmq.clj#L21) | [titanoboa.system.rabbitmq/distributed-worker-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/rabbitmq.clj#L103)
 
 ### Non-Core Systems
-Here is a sample of a non-core system, a JDBC connection pool.
-A definition in the `:systems-catalogue`:
+Here is a sample of a non-core system, a JDBC connection pool. The system is define [here](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/jdbc.clj)
+We can simply add it to the `:systems-catalogue` in server config:
 ```clojure
 :test-db {:system-def #'titanoboa.system.jdbc/jdbc-pool
           :autostart  true}
 ```
-and a configuration in the `:systems-config`:
+and a configuration in the `:systems-config` could look as follows:
 ```clojure
 :test-db
           {:jdbc-url "jdbc:postgresql://localhost:5432/mydb?currentSchema=titanoboa"
