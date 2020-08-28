@@ -14,7 +14,7 @@ boa.server.config.path | server configuration clj file - this clj file will be e
 
 e.g.: 
 ```
-java -Dboa.server.dependencies.path=/home/miro/titanoboa/dev-resources/configs/ext-dependencies.clj -cp "./build/titanoboa.jar:./lib/*" titanoboa.server
+java -Dboa.server.dependencies.path=/home/miro/titanoboa/ext-dependencies.clj -cp "./build/titanoboa.jar:./lib/*" titanoboa.server
 ```
 
 # External dependencies
