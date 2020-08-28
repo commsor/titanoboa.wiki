@@ -1,7 +1,9 @@
 [**External dependencies**](#External-dependencies)<br>
 [**Server properties**](#Server-properties)<br>
-[**Security configuration**](#Security-configuration)<br>
-[**Systems Configuration - System Catalogue and Systems Config**](#systems-configuration---system-catalogue-and-systems-config)<br>
+[Security configuration](#Security-configuration)<br>
+[Systems Configuration - System Catalogue and Systems Config](#systems-configuration---system-catalogue-and-systems-config)<br>
+[Core Systems](#core-systems)
+[Non-core Systems](#Non--core-systems)
 
 There are two main system properties that titanoboa server checks during its startup:
 
@@ -177,14 +179,14 @@ This way all requests going to URI `/systems/%3Acore/jobs/github2slack` (i.e. al
 ## Systems Configuration - System Catalogue and Systems Config
 
 ### Core Systems
-All systems are specified in the server config under systems catalogue map (`:systems-catalogue`) as follows:
+All [systems](https://github.com/mikub/titanoboa/wiki#systems) are specified in the server config under systems catalogue map (`:systems-catalogue`) as follows:
 ```clojure
                     :systems-catalogue        {:core  {:system-def #'titanoboa.system.local/local-core-system
                                                        :worker-def #'titanoboa.system.local/local-worker-system
                                                        :autostart  true
                                                        :worker-count 2}}
 ```
-The map `:systems-catalogue` contains all systems (core and non-core). Core systems are identified simply by having also a `:worker-def` property specified. The id of the system (`:core` in this example) could of course be different, but `:core` is the most used convention.
+The map `:systems-catalogue` contains all systems (core and non-core). [Core systems](https://github.com/mikub/titanoboa/wiki#core-systems) are identified simply by having also a `:worker-def` property specified. The id of the system (`:core` in this example) could of course be different, but `:core` is the most used convention.
 Nothing is preventing titanoboa from running multiple core systems, with different ids, presumably running on different MQ providers.
 
 `:system-def` and `:worker-def` point to declaration of core and worker systems that should be used. 
@@ -197,4 +199,18 @@ In titanoboa's community edition, following two core systems are provided out of
 In-memory `core.async` queues | [titanoboa.system.local/local-core-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/local.clj#L20) | [titanoboa.system.local/local-worker-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/local.clj#L43)
 Rabbit MQ | [titanoboa.system.rabbitmq/distributed-core-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/rabbitmq.clj#L21) | [titanoboa.system.rabbitmq/distributed-worker-system](https://github.com/mikub/titanoboa/blob/master/src/clj/titanoboa/system/rabbitmq.clj#L103)
 
-
+### Non-Core Systems
+Here is a sample of a non-core system, a JDBC connection pool.
+A definition in the `:systems-catalogue`:
+```clojure
+:test-db {:system-def #'titanoboa.system.jdbc/jdbc-pool
+          :autostart  true}
+```
+and a configuration in the `:systems-config`:
+```clojure
+:test-db
+          {:jdbc-url "jdbc:postgresql://localhost:5432/mydb?currentSchema=titanoboa"
+           :user "postgres"
+           :password "postgres"
+           :driver-class "org.postgresql.Driver"}
+```
