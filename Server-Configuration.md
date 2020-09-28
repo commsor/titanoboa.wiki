@@ -47,7 +47,7 @@ This file is also visible via titanoboa's GUI (under _systems_ tab) and can be e
 [![]( https://github.com/mikub/titanoboa/blob/master/doc/generate-report0.png )](https://raw.githubusercontent.com/mikub/titanoboa/master/doc/generate-report0.png )
 
 ####  Using Private S3 Maven Repositories
-It is possible also to reference maven repositories stored in an S3 bucket. To enable this, you have to [re-build](https://github.com/mikub/titanoboa/wiki/Building-from-the-repository) titanoboa: just add following dependency into project.clj:
+It is possible also to reference maven repositories stored in an S3 bucket. To enable this, you have to [re-build](https://github.com/mikub/titanoboa/wiki/Building-from-the-repository) titanoboa: just clone this repository, add following dependency into project.clj:
 `[s3-wagon-private "1.3.4"]`
 and also add following line of code at the end of server.clj file:
 ```clojure
