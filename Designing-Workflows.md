@@ -1,3 +1,12 @@
+# Designing Workflows
+## Workflow Attributes
+### `:suspendable?`
+A boolean - when set to true any job instance of the workflow can be suspended via a corresponding API call (a PATCH call to /systems/:system/jobs/:jobid). 
+Same effect also has adding a `:suspendable?` property to job properties.
+The paused job will be sent to a predefined "suspended" channel (usually same as for archival) and stored into the archived. From there it then can be resumed. Suspension (pausing) of multiple parallel job threads (when using fork/join) is supported. 
+
+All corresponding use cases and race conditions should be handled well including a job suspension while the main job thread is performing join; non-main threads still running or finished etc.
+
 # Designing Steps
 A step is a node in a workflow graph - it can have its own properties and it consists of a workload function that is to be executed when the step is run. The workflow function is executed either for its side effects (e.g. sending an email) or for the value(s) it is supposed to return (e.g. load customer data from CRM system).
 
