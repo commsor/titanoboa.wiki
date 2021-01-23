@@ -300,12 +300,12 @@ Suspended job will be placed on suspended channel defined under `:suspended-ch` 
 #### Request
 Request method | Content type | Syntax
 -------------- | ------------ | -------
-PATCH |  application/transit+json <br> application/transit+msgpack | /systems/{system id}/jobs/{jobid}
+PATCH |  application/json <br/> application/transit+json <br/> application/transit+msgpack | /systems/{system id}/jobs/{jobid}
 
 #### Request Attributes
 Request Attribute | Type | Use
 -------------- | ------------ | -------
-:command | string or key | To suspend a job, the command should be one of following: `:pause` `"pause"` `:suspend` `"suspend"`
+:command <br/> command| string or key | To suspend a job, the command should be one of following: `:pause` `"pause"` `:suspend` `"suspend"`
 
 #### Response
 This operation is asynchronous and returns `201` as soon as the suspension signal is sent to the job, regardless of the result.
