@@ -4,6 +4,7 @@
 -------------- |
 [Start Job](#start-job)|
 [Start Job via a Webhook (Simplified API)](#start-job-via-a-webhook-simplified-api)|
+[Suspend a running workflow job](#suspend-a-running-workflow-job)
 
 **[Repository API](#repository-api)**|
 -------------- |
@@ -284,6 +285,35 @@ POST |  application/json <br> application/transit+json <br> application/transit+
 Request Attribute | Type | Use
 -------------- | ------------ | -------
 any | any | the whole request body will be automatically transformed into a properties map
+
+### Suspend a running workflow job
+The workflow job will be suspended as soon as possible - usually at the start of its next step. 
+If multiple job threads are running (via fork/join) the suspension signal will be sent to all of these, regardless of physical node they are being executed on.
+
+If a particular step is stuck on I/O the way to expedite its suspension would be to stop the worker it is being executed on. This way there is no need to wait for the current step to finish.
+
+For suspension to take effect the job has to contain property `:suspendable?` set to `true`, either on the job or job's properties level:
+https://github.com/mikub/titanoboa/wiki/Designing-Workflows#suspendable
+
+Suspended job will be placed on suspended channel defined under `:suspended-ch` property - common best practice is to use the same queue as for archival. Suspended jobs will be thus archived and can be resumed via archive API.
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+PATCH |  application/transit+json <br> application/transit+msgpack | /systems/{system id}/jobs/{jobid}
+
+#### Request Attributes
+Request Attribute | Type | Use
+-------------- | ------------ | -------
+:command | string or key | To suspend a job, the command should be one of following: `:pause` `"pause"` `:suspend` `"suspend"`
+
+#### Response
+This operation is asynchronous and returns `201` as soon as the suspension signal is sent to the job, regardless of the result.
+
+Success Return Code|
+-------------- |
+201|
+
 
 ## Repository API
 
