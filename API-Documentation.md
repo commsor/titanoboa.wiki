@@ -1,6 +1,6 @@
 # Rest API Documentation
 
-**[Authentication](#authentication)**|
+**[Authentication API](#authentication)**|
 -------------- |
 [Log in](#authentication)|
 [Get user](#authentication)|
