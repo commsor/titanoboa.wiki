@@ -1,5 +1,11 @@
 # Rest API Documentation
 
+**[Authentication](#authentication)**|
+-------------- |
+[Log in](#authentication)|
+[Get user](#authentication)|
+[Log out](#authentication)|
+
 **[Job API](#job-api)**|
 -------------- |
 [Start Job](#start-job)|
@@ -14,6 +20,14 @@
 [Get a job definition](#get-a-job-definition)|
 [Get specific revision of a job definition](#get-specific-revision-of-a-job-definition)|
 [Create/update job definition](#createupdate-job-definition)|
+
+## Authentication
+
+Request method | Content type | Syntax | Description |Attributes
+-------------- | ------------ | ------- | ------- | -------
+POST | application/json <br/> application/transit+json <br/> application/transit+msgpack | /create-auth-token | Authenticates and returns a user name and in the response body and also JWT token attached to the current session| name <br/> password
+GET | application/json <br/> application/transit+json <br/> application/transit+msgpack | /user | Returns name of logged-in user | 
+POST | application/json <br/> application/transit+json <br/> application/transit+msgpack | /user/logout | Logs out currently logged-in user | 
 
 ## Job API
 
