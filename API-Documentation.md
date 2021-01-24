@@ -25,7 +25,7 @@
 
 Request method | Content type | Syntax | Description |Attributes
 -------------- | ------------ | ------- | ------- | -------
-POST | application/json <br/> application/transit+json <br/> application/transit+msgpack | /create-auth-token | Authenticates and returns a user name and in the response body and also JWT token attached to the current session| name <br/> password
+POST | application/json <br/> application/transit+json <br/> application/transit+msgpack | /create-auth-token | Authenticates and returns a user name and in the response body and also JWT token attached to the current session (encrypted in a cookie)| name <br/> password
 GET | application/json <br/> application/transit+json <br/> application/transit+msgpack | /user | Returns name of logged-in user | 
 POST | application/json <br/> application/transit+json <br/> application/transit+msgpack | /user/logout | Logs out currently logged-in user | 
 
