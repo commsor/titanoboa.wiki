@@ -516,3 +516,38 @@ Returns number of new revision that was created.
 ```clojure
 3
 ```
+
+## Systems API
+
+### List all Systems
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+GET | application/transit+json <br/> application/transit+msgpack | /systems
+
+
+### List all Live Systems
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+GET | application/transit+json <br/> application/transit+msgpack | /systems/live
+
+
+### List Systems Catalogue
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+GET | application/transit+json <br/> application/transit+msgpack | /systems/catalogue
+
+
+### List all jobs currently running in all Systems
+
+Returns all jobs from given node's job cache. Can contain jobs that have recently finished - this will depend of cache eviction interval set in server configuration.
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+GET | application/transit+json <br/> application/transit+msgpack | /systems/jobs
