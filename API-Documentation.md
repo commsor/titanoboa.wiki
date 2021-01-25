@@ -28,6 +28,8 @@
 [List Systems Catalogue](#List-Systems-Catalogue)|
 [List all running/recent jobs from all Systems](#list-all-runningrecent-jobs-from-all-systems)|
 [Stop/Start/Restart System](#StopStartRestart-System)|
+[Add a new Worker to a System](#Add-a-new-Worker-to-a-System)|
+[Terminate a Worker](#Terminate-a-Worker)|
 
 ## Authentication
 
@@ -578,4 +580,23 @@ Request Attribute | Type | Use
 Success Return Code|
 -------------- |
 200|
+
+### Add a new Worker to a System
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+POST | application/json <br/> application/transit+json <br/> application/transit+msgpack | /systems/{system id}/workers
+
+Success Return Code|
+-------------- |
+201|
+
+### Terminate a Worker
+Stops a worker of given id (worker-id is an int).
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+DELETE | application/json <br/> application/transit+json <br/> application/transit+msgpack | /systems/{system id}/workers/{worker-id}
 
