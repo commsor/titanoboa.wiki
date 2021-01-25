@@ -27,7 +27,7 @@
 [List all Live Systems](#List-all-Live-Systems)|
 [List Systems Catalogue](#List-Systems-Catalogue)|
 [List all running/recent jobs from all Systems](#list-all-runningrecent-jobs-from-all-systems)|
-
+[Stop/Start/Restart System](#StopStartRestart-System)|
 
 ## Authentication
 
@@ -330,11 +330,11 @@ Request Attribute | Type | Use
 :command <br/> command| string or key | To suspend a job, the command should be one of following: `:pause` `"pause"` `:suspend` `"suspend"`
 
 #### Response
-This operation is asynchronous and returns `201` as soon as the suspension signal is sent to the job, regardless of the result.
+This operation is asynchronous and returns `200` as soon as the suspension signal is sent to the job, regardless of the result.
 
 Success Return Code|
 -------------- |
-201|
+200|
 
 
 ## Repository API
@@ -559,3 +559,23 @@ Returns all jobs from given node's job cache. Can contain jobs that have recentl
 Request method | Content type | Syntax
 -------------- | ------------ | -------
 GET | application/transit+json <br/> application/transit+msgpack | /systems/jobs
+
+
+### Stop/Start/Restart System
+
+#### Request
+Request method | Content type | Syntax
+-------------- | ------------ | -------
+PATCH |  application/transit+json <br/> application/transit+msgpack | /systems/{system id}
+
+#### Request Attributes
+Request Attribute | Type | Use
+-------------- | ------------ | -------
+:action | key | the command should be one of following: `:stop` `:start` `:restart`
+:wcount | int | worker count - used only for action `:start` in case of core systems
+:scope | string | not used; reserved only for systems being initiated from within a workflow job
+
+Success Return Code|
+-------------- |
+200|
+
