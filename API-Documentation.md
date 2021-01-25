@@ -21,6 +21,14 @@
 [Get specific revision of a job definition](#get-specific-revision-of-a-job-definition)|
 [Create/update job definition](#createupdate-job-definition)|
 
+**[Systems API](#systems-api)**|
+-------------- |
+[List all Systems](#List-all-Systems)|
+[List all Live Systems](#List-all-Live-Systems)|
+[List Systems Catalogue](#List-Systems-Catalogue)|
+[List all running/recent jobs from all Systems](#List-all-unning-recent-jobs-from-all-Systems)|
+
+
 ## Authentication
 
 Request method | Content type | Syntax | Description |Attributes
@@ -543,7 +551,7 @@ Request method | Content type | Syntax
 GET | application/transit+json <br/> application/transit+msgpack | /systems/catalogue
 
 
-### List all jobs currently running in all Systems
+### List all running/recent jobs from all Systems
 
 Returns all jobs from given node's job cache. Can contain jobs that have recently finished - this will depend of cache eviction interval set in server configuration.
 
