@@ -60,7 +60,7 @@ You then should be able to add S3 repos into your ext-dependencies.clj file in a
                            :passphrase       "xxxxxxxx"
                            :private-key-file "/key/file/path"}}}
 ```
-See also #12
+See also [#12](https://github.com/mikub/titanoboa/issues/12)
 
 # Server properties
 Server properties sample:
