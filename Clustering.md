@@ -28,10 +28,19 @@ Using shared file system **is not mandatory** though it makes Titanoboa Cluster 
 - server configuration file
 - external dependencies file
 
-### Cluster State Broadcast
-For each Titanoboa Cluster, there is a "heartbeat" exchange set up in the underlying message broker. Each node periodically sends a broadcast of its internal state to his exchange. These broadcasts may be received by some consumer or very well may be not.
+## Titanoboa's Clustering Concepts
 
-### Cluster Aware Nodes
+Since I always love to steal ideas from sci-fi movies, T-boa's Cluster is based on following two principles:
+
+![alien movie poster](https://titanoboa.io/doc/alien.jpeg)
+
+1. **In Space No One Can Hear You Scream**
+2. **When You Are Not Looking The Universe Does Not Exist**
+
+### Cluster State Broadcast (*In Space No One Can Hear You Scream*)
+For each Titanoboa Cluster, there is a "heartbeat" exchange set up in the underlying message broker. Each node periodically sends a broadcast of its internal state to his exchange. These broadcasts may be received by some consumer or very well may be not. There is no guarantee.
+
+### Cluster Aware Nodes (*When You Are Not Looking The Universe Does Not Exist*)
 Any cluster node can become "Cluster Aware" and subscribe to the State Broadcast Exchange. It will then start to receive the state broadcasts from the other nodes and based on these snapshots (or puzzle pieces) of states it can start building its own understanding of what is happening in the entire cluster.
 
 By default nodes are not cluster aware, but any can become one - e.g. when you connect to GUI on a particular node and open it in the browser the node will become cluster aware and you can use it is a "master" node. 
