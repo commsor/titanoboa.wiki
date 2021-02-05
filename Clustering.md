@@ -30,7 +30,7 @@ Using shared file system **is not mandatory** though it makes Titanoboa Cluster 
 
 ## Titanoboa's Clustering Concepts
 
-Since I always love to steal ideas from sci-fi movies, T-boa's Cluster is based on following two principles:
+Since I always love to steal ideas from sci-fi movies and various areas of physics, T-boa's Cluster is based on following two principles:
 
 ![alien movie poster](https://titanoboa.io/doc/alien.jpeg)
 
@@ -46,6 +46,16 @@ Any cluster node can become "Cluster Aware" and subscribe to the State Broadcast
 By default nodes are not cluster aware, but any can become one - e.g. when you connect to GUI on a particular node and open it in the browser the node will become cluster aware and you can use it is a "master" node. 
 
 Also each node contains a simple proxy module, so you can use its very API to send commands to other nodes as well.
+
+### The Speed Of Light Limit Applies
+As with Hubble, when you look at stars you see only their ancient snapshots as the light has been traveling for billions of years - the same applies when you open a GUI and try to make sense of what is happening in the cluster. 
+
+Since titanoboa servers are not serializing over a single Database but rather leverage some particular Message Broker (e.g. Rabbit MQ, Kafka, JMS or SQS) they are built for massive scale. You can run hundreds of nodes easily. 
+The underlying MQ broker is transactional, so you can rest assured that the workflow jobs will get processed, failovers will get handled etc. 
+
+But the scale will always have a trade-off: State of your cluster in any given point in time (e.g. jobs running, their state etc.) will always be limited literally by the speed of light (i.e. latency; and also because node broadcast their states only periodically).
+
+So when watching workflow jobs in your GUI always be mindfull that there might be latency in play.
 
 ## Sample Cluster Configuration (using Rabbit MQ)
 
