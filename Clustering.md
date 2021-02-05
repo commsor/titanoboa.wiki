@@ -6,7 +6,7 @@ Also since Titanoboa server is basically just a jar you can run the cluster node
 
 See for example how I added 20 extra nodes in few seconds during my recent talk at re:Clojure conference: 
 
-[![recent talk at re:Clojure conference](https://img.youtube.com/vi/IRrh4VUHhNY/0.jpg)](https://www.youtube.com/watch?v=IRrh4VUHhNY?t=1254)
+[![recent talk at re:Clojure conference](https://img.youtube.com/vi/IRrh4VUHhNY/0.jpg)](https://www.youtube.com/watch?t=1255&v=IRrh4VUHhNY&feature=youtu.be)
 
 
 ### Use Titanoboa to spawn and destroy clusters and/or nodes
