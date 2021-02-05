@@ -84,12 +84,10 @@ Also each node contains a simple proxy module, so you can use its very API to se
                [com.novemberain/langohr
                 "3.5.0"
                 :exclusions
-                [cheshire]]
-               [io.titanoboa.tasklet/kmer "0.1.0"]],
+                [cheshire]]],
  :require [[titanoboa.system.rabbitmq]
            [titanoboa.database.postgres]
-           [titanoboa.cluster]
-           [io.titanoboa.tasklet.kmer]],
+           [titanoboa.cluster]],
  :repositories {"clojars" "https://clojars.org/repo",
                 "central" "https://repo1.maven.org/maven2/"},
  :import [[org.postgresql.Driver]]}
