@@ -43,7 +43,7 @@ For each Titanoboa Cluster, there is a "heartbeat" exchange set up in the underl
 ### Cluster Aware Nodes (*When You Are Not Looking The Universe Does Not Exist*)
 Any cluster node can become "Cluster Aware" and subscribe to the State Broadcast Exchange. It will then start to receive the state broadcasts from the other nodes and based on these snapshots (or puzzle pieces) of states it can start building its own understanding of what is happening in the entire cluster.
 
-By default nodes are not cluster aware, but any can become one - e.g. when you connect to GUI on a particular node and open it in the browser the node will become cluster aware and you can use it is a "master" node. 
+By default nodes are not cluster aware, but any can become one - e.g. when you connect to GUI on a particular node and open it in the browser the node will become cluster aware and you can use it as a "master" node. 
 
 Also each node contains a simple proxy module, so you can use its very API to send commands to other nodes as well.
 
@@ -55,7 +55,7 @@ The underlying MQ broker is transactional, so you can rest assured that the work
 
 But the scale will always have a trade-off: State of your cluster in any given point in time (e.g. jobs running, their state etc.) will always be limited literally by the speed of light (i.e. latency; and also because node broadcast their states only periodically).
 
-So when watching workflow jobs in your GUI always be mindfull that there might be latency in play.
+So when watching workflow jobs in your GUI always be mindful that there might be latency in play.
 
 ## Sample Cluster Configuration (using Rabbit MQ)
 
