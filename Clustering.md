@@ -1,3 +1,5 @@
+Note: clustering support is available since [![1.0.0-alfa.1](https://img.shields.io/badge/release-1.0.0--alfa.1-blue.svg)](https://github.com/mikub/titanoboa/releases/tag/1.0.0-alfa.1)
+
 ## Titanoboa Cluster is **Masterless** & Can Scale to Hundreds of Nodes
 Since Titanoboa is based on functional principles such as immutability, it is only natural that its cluster is master-less.
 Due to this design choice you can easily add or remove nodes during runtime with no configuration change and zero downtime. You can scale to hundreds of nodes very easily. 
