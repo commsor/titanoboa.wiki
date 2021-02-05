@@ -38,7 +38,7 @@ Since I always love to steal ideas from sci-fi movies, T-boa's Cluster is based 
 2. **When You Are Not Looking The Universe Does Not Exist**
 
 ### Cluster State Broadcast (*In Space No One Can Hear You Scream*)
-For each Titanoboa Cluster, there is a "heartbeat" exchange set up in the underlying message broker. Each node periodically sends a broadcast of its internal state to his exchange. These broadcasts may be received by some consumer or very well may be not. There is no guarantee.
+For each Titanoboa Cluster, there is a "heartbeat" exchange set up in the underlying message broker. Each node periodically sends a broadcast of its internal state to this exchange. These broadcasts may be received by some consumer or very well may be not. There is no guarantee.
 
 ### Cluster Aware Nodes (*When You Are Not Looking The Universe Does Not Exist*)
 Any cluster node can become "Cluster Aware" and subscribe to the State Broadcast Exchange. It will then start to receive the state broadcasts from the other nodes and based on these snapshots (or puzzle pieces) of states it can start building its own understanding of what is happening in the entire cluster.
