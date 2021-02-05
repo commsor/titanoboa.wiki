@@ -2,6 +2,8 @@
 Since Titanoboa is based on functional principles such as immutability, it is only natural that its cluster is master-less.
 Due to this design choice you can easily add or remove nodes during runtime with no configuration change and zero downtime. You can scale to hundreds of nodes very easily. 
 
+Also since Titanoboa server is basically just a jar you can run the cluster nodes anywhere: on bare metal, VMs, Docker or K8s.
+
 See for example how I added 20 extra nodes in few seconds during my recent talk at re:Clojure conference: 
 
 [![recent talk at re:Clojure conference](https://img.youtube.com/vi/IRrh4VUHhNY/0.jpg)](https://www.youtube.com/watch?v=IRrh4VUHhNY?t=1254)
