@@ -17,6 +17,9 @@ e.g.:
 java -Dboa.server.dependencies.path=/home/miro/titanoboa/ext-dependencies.clj -cp "./build/titanoboa.jar:./lib/*" titanoboa.server
 ```
 
+
+**Note:** Alternatively also environmental properties `BOA_CONFIG_PATH` and `BOA_DEPS_PATH` can be used. This is beneficial when running tboa in a container.
+
 # External dependencies
 External dependencies are specified in a clj file containing a map with maven repositories, maven coordinates and items that need to be required or imported. These dependencies can be added during titanoboa's runtime (!) and can be freely used in server configuration as well as in any workflows.
 
